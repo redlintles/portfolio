@@ -4,6 +4,8 @@ import pt from "@/locale/pt-BR.json";
 import en from "@/locale/en.json";
 import es from "@/locale/es.json";
 import {
+  validateCertification,
+  validateCertificationTranslations,
   validateProject,
   validateProjectAssets,
   validateProjectTranslations,
@@ -82,5 +84,52 @@ export function projects(): Project[] {
       validateProjectTranslations(project, { "pt-BR": pt, en, es });
       validateProjectAssets(project, path.join(process.cwd(), "public"));
       return project as Project;
+    });
+}
+
+/** One part of a result, named by a locale key or by an official name kept as is. */
+type ResultLabel = { label_key: string; label?: never } | { label: string; label_key?: never };
+/** Numeric part of a score, such as Listening 460 of 495. */
+export type ScoreItem = ResultLabel & { value: number; max: number };
+/** Approved or not, such as one exam of a two-exam certification. */
+export type PassFailItem = ResultLabel & { passed: boolean };
+
+/** Exams graded with points: overall value and optional per-part scores. */
+export type ScoreResult = { type: "score"; value: number; max: number; items?: ScoreItem[] };
+/** Exams that only report approval, optionally per exam. */
+export type PassFailResult = { type: "pass_fail"; passed: boolean; items?: PassFailItem[] };
+/** Planned or ongoing certifications have no result yet. */
+export type NoResult = { type: "none" };
+
+/** Certification metadata loaded from the certifications directory. */
+export type Certification = {
+  slug: string;
+  /** Official name, shown as is in every language. */
+  name: string;
+  issuer: string;
+  status: "obtained" | "in_progress" | "planned";
+  /** Exam date as YYYY-MM-DD; required for obtained certifications. */
+  date?: string;
+  /** The `type` field decides which fields exist and how the card displays them. */
+  result: ScoreResult | PassFailResult | NoResult;
+  /** Public page where third parties can confirm the result; empty hides the button. */
+  verification_url?: string;
+};
+
+/** Read and validate each certification at build time; a missing directory means none. */
+export function certifications(): Certification[] {
+  const directory = path.join(process.cwd(), "certifications");
+  if (!fs.existsSync(directory)) return [];
+  return fs
+    .readdirSync(directory)
+    .filter((file) => file.endsWith(".json"))
+    .sort()
+    .map((file) => {
+      const certification: unknown = JSON.parse(
+        fs.readFileSync(path.join(directory, file), "utf8"),
+      );
+      validateCertification(certification);
+      validateCertificationTranslations(certification, { "pt-BR": pt, en, es });
+      return certification as Certification;
     });
 }

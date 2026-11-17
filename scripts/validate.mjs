@@ -1,5 +1,7 @@
 import fs from "node:fs";
 import {
+  validateCertification,
+  validateCertificationTranslations,
   validateProject,
   validateProjectAssets,
   validateProjectTranslations,
@@ -32,4 +34,20 @@ for (const file of fs.readdirSync("projects").filter((file) => file.endsWith(".j
   validateProjectTranslations(project, locales);
   validateProjectAssets(project, "public");
 }
-console.log(`Validated ${slugs.size} projects and ${Object.keys(locales).length} languages.`);
+const certificationSlugs = new Set();
+const certificationFiles = fs.existsSync("certifications")
+  ? fs.readdirSync("certifications").filter((file) => file.endsWith(".json"))
+  : [];
+for (const file of certificationFiles) {
+  const certification = JSON.parse(fs.readFileSync(`certifications/${file}`, "utf8"));
+  validateCertification(certification);
+  if (certificationSlugs.has(certification.slug)) {
+    throw new Error(`Duplicate certification slug: ${certification.slug}`);
+  }
+  certificationSlugs.add(certification.slug);
+  validateCertificationTranslations(certification, locales);
+}
+console.log(
+  `Validated ${slugs.size} projects, ${certificationSlugs.size} certifications and ` +
+    `${Object.keys(locales).length} languages.`,
+);

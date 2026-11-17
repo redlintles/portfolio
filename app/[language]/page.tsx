@@ -1,10 +1,11 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { FiArrowDownRight, FiArrowUpRight } from "react-icons/fi";
-import { dictionary, isLanguage, projects } from "@/lib/content";
+import { certifications, dictionary, isLanguage, projects } from "@/lib/content";
 import { mediaUrl } from "@/lib/media";
 import { ProjectCard } from "@/components/projects";
 import { Technologies } from "@/components/technologies";
+import { Certifications } from "@/components/certifications";
 import site from "@/locale/site.json";
 import { ExternalLink } from "@/components/external-link";
 
@@ -93,6 +94,7 @@ export default async function Home({ params }: { params: Promise<{ language: str
             </article>
           ))}
         </div>
+        <Certifications items={certifications()} copy={copy} language={language} />
       </section>
     </>
   );

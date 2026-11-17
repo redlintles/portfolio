@@ -8,3 +8,8 @@ export function validateProjectTranslations(
   locales: Record<string, unknown>,
 ): void;
 export function validateProjectAssets(project: unknown, publicDirectory: string): void;
+export function validateCertification(certification: unknown): void;
+export function validateCertificationTranslations(
+  certification: unknown,
+  locales: Record<string, unknown>,
+): void;

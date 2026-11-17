@@ -99,11 +99,47 @@ A validação rejeita o campo antigo, listas de strings, objetos incompletos, li
 
 Base64 aumenta o tamanho do HTML e dos dados enviados ao navegador. Prefira imagens comprimidas quando possível. A foto genérica da Home fica localmente em `public/images/workspace.jpg`; sua fonte e licença estão em `locale/site.json` e `ASSETS.md`.
 
+## Certificações
+
+Cada arquivo `certifications/*.json` define uma certificação, exibida na seção de formação da Home, abaixo dos cursos. Sem arquivos (ou sem a pasta), o bloco não aparece.
+
+```json
+{
+  "slug": "toeic-listening-reading",
+  "name": "TOEIC Listening & Reading",
+  "issuer": "ETS",
+  "status": "obtained",
+  "date": "2026-11-16",
+  "result": {
+    "type": "score",
+    "value": 835,
+    "max": 990,
+    "items": [
+      { "label": "Listening", "value": 460, "max": 495 },
+      { "label": "Reading", "value": 375, "max": 495 }
+    ]
+  },
+  "verification_url": ""
+}
+```
+
+- `name` e `issuer` são nomes oficiais e aparecem iguais nos três idiomas.
+- `status`: `obtained`, `in_progress` ou `planned`. Só `obtained` tem resultado e exige `date` (`AAAA-MM-DD`).
+- `result.type` define o formato do resultado:
+  - `score`: `value` e `max`; cada item de `items` tem `value` e `max`.
+  - `pass_fail`: `passed` (`true`/`false`); cada item tem `passed`. Exemplo: LPIC-1 com os exames 101 e 102.
+  - `none`: sem resultado, para certificações em preparação ou planejadas.
+- `items` é opcional. Cada item usa `label` (nome oficial, como um código de exame) ou `label_key` (chave traduzida em `certifications.items.` nos três arquivos de idioma), nunca os dois.
+- `verification_url`: página HTTPS pública onde terceiros conferem o resultado. Vazio ou ausente, o botão "Verificar resultado" não aparece.
+
+O build falha com uma mensagem indicando o campo quando o JSON tem formato inválido, nota fora do intervalo, data inexistente ou status incompatível com o resultado. Outros formatos de resultado (por exemplo, níveis A1–C2) exigem um novo `type` em `lib/validation.mjs`, `lib/content.ts` e `components/certifications.tsx`.
+
 ## Textos e configurações
 
 - `locale/pt-BR.json`, `locale/en.json`, `locale/es.json`: todos os textos traduzidos, biografia e qualificações.
 - `locale/site.json`: contatos, notas das tecnologias e referência da fotografia.
 - `projects/*.json`: projetos, tecnologias, mídias e links.
+- `certifications/*.json`: certificações e seus resultados.
 - `public/assets/`: imagens dos projetos, referenciadas pelo nome em `image_links`.
 - `app/globals.css`: estilos BEM com `@apply`, responsividade, foco visível e redução de movimento.
 

@@ -44,6 +44,20 @@
       "detail": "Preparing for LPIC-1 and studying networking for CCNA."
     }
   ],
+  "certifications": {
+    "title": "Certifications",
+    "issuedBy": "Issued by",
+    "status": {
+      "obtained": "Obtained",
+      "in_progress": "In preparation",
+      "planned": "Planned"
+    },
+    "score": "Score",
+    "passed": "Passed",
+    "failed": "Not passed",
+    "verify": "Verify result",
+    "items": {}
+  },
   "contactTitle": "Let’s build something.",
   "contactBody": "To talk about software, share an idea or learn more about my work.",
   "contactAction": "Get in touch",

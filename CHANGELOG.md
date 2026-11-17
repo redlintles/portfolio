@@ -1,5 +1,13 @@
 # Histórico de alterações
 
+## Certificações
+
+- Nova pasta `certifications/`, com um JSON por certificação, lida no build como `projects/`.
+- O resultado tem um `type`: `score` (pontuação com partes opcionais), `pass_fail` (aprovação, opcionalmente por exame) ou `none` (em preparação ou planejada). Em TypeScript é uma união discriminada.
+- Novo componente `Certifications` (`components/certifications.tsx`), exibido no fim da seção de formação da Home. Cartões retangulares com emissor, data localizada, status, resultado e botão "Verificar resultado" quando há `verification_url`.
+- Validação em `lib/validation.mjs` (`validateCertification`, `validateCertificationTranslations`), usada pelo build, por `scripts/validate.mjs` e pelos testes em `tests/certifications.test.mjs`.
+- Novas chaves de idioma em `certifications`.
+
 ## Links externos em nova guia
 
 - Novo componente `ExternalLink` (`components/external-link.tsx`): links para fora do portfólio abrem em nova guia com `rel="noopener noreferrer"` e um aviso oculto para leitores de tela (chave de idioma `newTab`).

@@ -44,6 +44,20 @@
       "detail": "Preparación para LPIC-1 y estudios de redes para CCNA."
     }
   ],
+  "certifications": {
+    "title": "Certificaciones",
+    "issuedBy": "Emitida por",
+    "status": {
+      "obtained": "Obtenida",
+      "in_progress": "En preparación",
+      "planned": "Planificada"
+    },
+    "score": "Puntuación",
+    "passed": "Aprobado",
+    "failed": "No aprobado",
+    "verify": "Verificar resultado",
+    "items": {}
+  },
   "contactTitle": "¿Construimos algo?",
   "contactBody": "Para hablar de software, compartir una idea o conocer mejor mi trabajo.",
   "contactAction": "Hablemos",
