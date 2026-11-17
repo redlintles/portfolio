@@ -1,0 +1,17 @@
+{
+  "slug": "toeic-listening-reading",
+  "name": "TOEIC Listening & Reading",
+  "issuer": "ETS",
+  "status": "obtained",
+  "date": "2026-11-16",
+  "result": {
+    "type": "score",
+    "value": 835,
+    "max": 990,
+    "items": [
+      { "label": "Listening", "value": 460, "max": 495 },
+      { "label": "Reading", "value": 375, "max": 495 }
+    ]
+  },
+  "verification_url": ""
+}
