@@ -234,3 +234,28 @@ test("asset validation requires every referenced image and video inside public/a
     fs.rmSync(publicDirectory, { recursive: true, force: true });
   }
 });
+
+test("story is optional and every section needs title and body locale keys", () => {
+  const withoutStory = projectFixture();
+  delete withoutStory.story;
+  assert.doesNotThrow(() => validateProject(withoutStory));
+  assert.doesNotThrow(() => validateProject(projectFixture()));
+  for (const story of [
+    "projects.textforge.story",
+    [null],
+    [{ title: "projects.textforge.story.what.title" }],
+    [{ title: "Plain title", body: "projects.textforge.story.what.body" }],
+    [{ title: "projects.other.story.title", body: "projects.textforge.story.what.body" }],
+  ]) {
+    assert.throws(() => validateProject({ ...projectFixture(), story }), /story/);
+  }
+});
+
+test("story sections must resolve to nonempty translations in every language", () => {
+  // The media fixture keeps the real story and swaps media for captions the locale fixture defines.
+  const project = mediaFixture();
+  assert.doesNotThrow(() => validateProjectTranslations(project, localeFixture()));
+  const locales = localeFixture();
+  locales.es.projects.textforge.story.what.body = " ";
+  assert.throws(() => validateProjectTranslations(project, locales), /es.*story\.what\.body/);
+});

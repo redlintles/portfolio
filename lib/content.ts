@@ -24,6 +24,13 @@ export type ProjectMedia = {
   description: string;
 };
 
+/** One titled part of a project's long-form story; both fields are locale keys. */
+export type ProjectStorySection = {
+  title: string;
+  /** Paragraphs are separated by a blank line (`\n\n`) in the translated text. */
+  body: string;
+};
+
 /** Project metadata loaded from the projects directory. */
 export type Project = {
   slug: string;
@@ -39,6 +46,8 @@ export type Project = {
   successes: string;
   project_link?: string;
   failures: string;
+  /** Optional long-form story shown below the outcomes on the detail page. */
+  story?: ProjectStorySection[];
 };
 
 /** Reject unknown language segments instead of falling back silently. */

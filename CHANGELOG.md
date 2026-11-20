@@ -1,10 +1,5 @@
 # Histórico de alterações
 
-## Textforge em destaque
-
-- `projects/textforge.json` ganhou 21 capturas e 4 vídeos gravados com VHS em `public/assets/textforge/`: CLI, linguagem, relatórios de erro, `tryi`, depuração, watchers, bytecode, modos de leitura, biblioteca Rust, bindings de Python e Node.js, o jogo `txfg`, testes, histórico de commits e documentação.
-- Textos de descrição, conquistas e desafios reescritos nos três idiomas, com legendas para todas as mídias.
-
 ## Visualizador de mídia na galeria
 
 - Novo componente cliente `MediaGallery` (`components/media-viewer.tsx`): clicar numa imagem da galeria (ou no botão "Ampliar" de um vídeo) abre a mídia em tela cheia, com fundo escuro e botão "X" no canto superior esquerdo.
@@ -13,6 +8,13 @@
 - Trocar de mídia ou fechar o visualizador interrompe o vídeo em reprodução.
 - `components/gallery.tsx` continua no servidor: resolve endereços e traduz legendas antes de entregá-los ao componente cliente.
 - Novas chaves de idioma: `galleryViewer`, `galleryClose`, `galleryThumbnails`, `galleryExpand`.
+
+## Textforge em destaque
+
+- `projects/textforge.json` ganhou 21 capturas e 4 vídeos gravados com VHS em `public/assets/textforge/`: CLI, linguagem, relatórios de erro, `tryi`, depuração, watchers, bytecode, modos de leitura, biblioteca Rust, bindings de Python e Node.js, o jogo `txfg`, testes, histórico de commits e documentação.
+- Textos de descrição, conquistas e desafios reescritos nos três idiomas, com legendas para todas as mídias.
+- Novo campo opcional `story` nos projetos: uma lista de seções (título e corpo, ambos chaves de tradução) exibida pelo componente `ProjectStory` (`components/project-story.tsx`) abaixo dos resultados, com o título "Trajetória" (chave `story`). Validado em `lib/validation.mjs` e coberto por testes em `tests/content.test.mjs`.
+- Estilos BEM `story`, `story__title`, `story__section`, `story__heading` e `story__paragraph` em `app/globals.css`.
 
 ## Certificações
 

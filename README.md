@@ -86,6 +86,21 @@ Imagens aceitam três formatos:
 
 Caminhos iniciados por `/`, `..` e barras invertidas são recusados em `image_links`. O build e o modo `dev` falham, indicando o campo, quando um nome de arquivo não existe em `public/assets/`. SVG em Data URL é recusado. Vídeos são exibidos num player nativo (`<video controls>`), então o link precisa ser um arquivo de vídeo: um nome de arquivo em `public/assets/` (como `meu-projeto/demo.mp4`) ou uma URL HTTPS terminada em `.mp4`, `.webm`, `.ogv` ou `.ogg`. Links de páginas, como YouTube, e Data URLs de vídeo são recusados. Prefira MP4 com H.264 e AAC, que todos os navegadores reproduzem. Projetos sem imagens usam `illustration_link`, quando configurado. Sem imagens ou ilustração, a galeria exibe um estado vazio.
 
+### Trajetória (opcional)
+
+Projetos maiores podem contar sua história na página de detalhes. O campo opcional `story` é uma lista de seções, cada uma com duas chaves de tradução, e aparece abaixo de "Conquistas" e "Desafios", com o título "Trajetória":
+
+```json
+"story": [
+  {
+    "title": "projects.meu-projeto.story.origem.title",
+    "body": "projects.meu-projeto.story.origem.body"
+  }
+]
+```
+
+Os textos ficam em `projects.<slug>.story` nos três idiomas e não podem ficar vazios. Uma linha em branco (`\n\n`) no `body` começa um novo parágrafo. Sem `story`, a seção não aparece. O Textforge (`projects/textforge.json`) é o exemplo completo.
+
 ### Migração do formato anterior
 
 Esta mudança altera o contrato dos JSONs. Os 12 projetos incluídos já estão migrados.

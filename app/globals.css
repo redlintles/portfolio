@@ -469,6 +469,22 @@
   .detail__columns p {
     @apply mt-4 leading-relaxed text-white/65;
   }
+  /* Project story: long-form text kept at a readable line length below the outcomes. */
+  .story {
+    @apply mt-12 max-w-3xl border-t border-line/30 pt-8;
+  }
+  .story__title {
+    @apply text-2xl;
+  }
+  .story__section {
+    @apply mt-8 border-l border-line/30 pl-6;
+  }
+  .story__heading {
+    @apply text-[10px] font-medium uppercase tracking-[0.2em] text-white/60;
+  }
+  .story__paragraph {
+    @apply mt-4 leading-relaxed text-white/65;
+  }
   .biography {
     @apply max-w-3xl space-y-6 border-t border-line/30 pt-8 text-base leading-8 text-white/75;
   }

@@ -4,6 +4,7 @@ import { FiArrowUpRight } from "react-icons/fi";
 import { dictionary, isLanguage, projects, translate } from "@/lib/content";
 import { ProjectGallery } from "@/components/gallery";
 import { ExternalLink } from "@/components/external-link";
+import { ProjectStory } from "@/components/project-story";
 
 /** Each JSON creates a detail page in every language during static generation. */
 export function generateStaticParams() {
@@ -11,7 +12,7 @@ export function generateStaticParams() {
 }
 export const dynamicParams = false;
 
-/** Render publication links, the media gallery, and documented outcomes. */
+/** Render publication links, the media gallery, documented outcomes and the optional story. */
 export default async function ProjectPage({
   params,
 }: {
@@ -60,6 +61,7 @@ export default async function ProjectPage({
           </section>
         )}
       </div>
+      <ProjectStory project={project} copy={copy} />
     </article>
   );
 }

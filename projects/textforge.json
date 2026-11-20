@@ -123,5 +123,47 @@
       "link": "textforge/quality.mp4",
       "description": "projects.textforge.media.video_quality"
     }
+  ],
+  "story": [
+    {
+      "title": "projects.textforge.story.what.title",
+      "body": "projects.textforge.story.what.body"
+    },
+    {
+      "title": "projects.textforge.story.origin.title",
+      "body": "projects.textforge.story.origin.body"
+    },
+    {
+      "title": "projects.textforge.story.architecture.title",
+      "body": "projects.textforge.story.architecture.body"
+    },
+    {
+      "title": "projects.textforge.story.performance.title",
+      "body": "projects.textforge.story.performance.body"
+    },
+    {
+      "title": "projects.textforge.story.large.title",
+      "body": "projects.textforge.story.large.body"
+    },
+    {
+      "title": "projects.textforge.story.pause.title",
+      "body": "projects.textforge.story.pause.body"
+    },
+    {
+      "title": "projects.textforge.story.ecosystem.title",
+      "body": "projects.textforge.story.ecosystem.body"
+    },
+    {
+      "title": "projects.textforge.story.tools.title",
+      "body": "projects.textforge.story.tools.body"
+    },
+    {
+      "title": "projects.textforge.story.errors.title",
+      "body": "projects.textforge.story.errors.body"
+    },
+    {
+      "title": "projects.textforge.story.process.title",
+      "body": "projects.textforge.story.process.body"
+    }
   ]
 }
