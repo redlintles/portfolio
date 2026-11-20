@@ -1,53 +1,47 @@
 import type { Dictionary, Project } from "@/lib/content";
 import { translate } from "@/lib/content";
 import { mediaUrl, projectMediaUrl } from "@/lib/media";
-import { ExternalLink } from "@/components/external-link";
+import { MediaGallery } from "@/components/media-viewer";
+import type { ViewerLabels, ViewerMedia } from "@/components/media-viewer";
 
 /**
  * Project gallery for the detail page: screenshots in a fixed-size grid with the caption
  * revealed on hover or keyboard focus, followed by demonstration videos with native controls.
- * Rendered on the server; no client JavaScript is required.
+ * Clicking any media opens the full-screen viewer (`components/media-viewer.tsx`).
+ * Addresses and captions are resolved here, on the server, before reaching the client.
  */
 export function ProjectGallery({ project, copy }: { project: Project; copy: Dictionary }) {
   const hasImages = project.image_links.length > 0;
   const hasVideos = project.video_links.length > 0;
   const name = translate(copy, project.project_name);
+  // Images first, then videos: the viewer and its thumbnails follow this order.
+  const media: ViewerMedia[] = [
+    ...project.image_links.map((image) => ({
+      kind: "image" as const,
+      src: projectMediaUrl(image.link),
+      description: translate(copy, image.description),
+    })),
+    ...project.video_links.map((video) => ({
+      kind: "video" as const,
+      src: projectMediaUrl(video.link),
+      description: translate(copy, video.description),
+    })),
+  ];
+  const labels: ViewerLabels = {
+    images: copy.images,
+    video: copy.video,
+    newTab: copy.newTab,
+    videoFallback: copy.videoFallback,
+    viewer: copy.galleryViewer,
+    close: copy.galleryClose,
+    thumbnails: copy.galleryThumbnails,
+    expand: copy.galleryExpand,
+  };
   return (
     <section className="gallery" aria-labelledby="project-gallery">
       <h2 className="gallery__title" id="project-gallery">
         {copy.gallery}
       </h2>
-
-      {hasImages && (
-        <>
-          <h3 className="gallery__subtitle">{copy.images}</h3>
-          <ul className="gallery__grid">
-            {project.image_links.map((image, index) => {
-              const description = translate(copy, image.description);
-              return (
-                <li key={`${index}-${image.link.slice(0, 30)}`}>
-                  {/* Focusable so keyboard users can reveal the caption as well. */}
-                  <figure className="gallery__item" tabIndex={0}>
-                    <img
-                      className="gallery__image"
-                      src={projectMediaUrl(image.link)}
-                      alt={description}
-                      loading="lazy"
-                    />
-                    {/* The alt text already announces the description to screen readers. */}
-                    <figcaption
-                      className="gallery__caption gallery__caption--reveal"
-                      aria-hidden="true"
-                    >
-                      {description}
-                    </figcaption>
-                  </figure>
-                </li>
-              );
-            })}
-          </ul>
-        </>
-      )}
 
       {/* Conceptual artwork stands in for screenshots; its label is always visible. */}
       {!hasImages && project.illustration_link && (
@@ -65,34 +59,11 @@ export function ProjectGallery({ project, copy }: { project: Project; copy: Dict
         </ul>
       )}
 
+      {/* Screenshots and videos share one grid component and the full-screen viewer. */}
+      {(hasImages || hasVideos) && <MediaGallery media={media} labels={labels} />}
+
       {!hasImages && !project.illustration_link && !hasVideos && (
         <p className="gallery__placeholder">{copy.noImages}</p>
-      )}
-
-      {hasVideos && (
-        <>
-          <h3 className="gallery__subtitle">{copy.video}</h3>
-          <ul className="gallery__grid gallery__grid--videos">
-            {project.video_links.map((video, index) => {
-              const source = projectMediaUrl(video.link);
-              return (
-                <li key={`${index}-${video.link}`}>
-                  <figure className="gallery__video">
-                    <video className="gallery__player" src={source} controls preload="metadata">
-                      {/* Shown only by browsers that cannot play the file. */}
-                      <ExternalLink href={source} newTabLabel={copy.newTab}>
-                        {copy.videoFallback}
-                      </ExternalLink>
-                    </video>
-                    <figcaption className="gallery__video-caption">
-                      {translate(copy, video.description)}
-                    </figcaption>
-                  </figure>
-                </li>
-              );
-            })}
-          </ul>
-        </>
       )}
     </section>
   );

@@ -16,6 +16,10 @@
   * {
     @apply box-border;
   }
+  /* The page behind the open media viewer does not scroll. */
+  html:has(.lightbox[open]) {
+    overflow: hidden;
+  }
   ::selection {
     @apply bg-white text-ink;
   }
@@ -402,7 +406,59 @@
     background-image: linear-gradient(transparent, #101010e6);
   }
   .gallery__video-caption {
-    @apply border-x border-b border-line/30 bg-panel px-4 py-3 text-xs text-white/60;
+    @apply flex items-center justify-between gap-4 border-x border-b border-line/30 bg-panel px-4 py-3 text-xs text-white/60;
+  }
+  /* Screenshot buttons keep the frame of `.gallery__item` and drop the browser button look. */
+  .gallery__trigger {
+    @apply block w-full cursor-zoom-in p-0 text-left text-white;
+  }
+  .gallery__expand {
+    @apply inline-flex shrink-0 cursor-pointer items-center gap-2 border border-line/40 bg-transparent px-3 py-2 text-[10px] uppercase tracking-[0.2em] text-white transition-colors hover:bg-white hover:text-ink focus-visible:bg-white focus-visible:text-ink;
+  }
+
+  /* Full-screen media viewer opened from the gallery (`components/media-viewer.tsx`). */
+  .lightbox {
+    @apply fixed inset-0 m-0 h-full max-h-none w-full max-w-none border-0 bg-black/95 p-0 text-white;
+  }
+  /* `display` is set only while open; a closed <dialog> must stay hidden. */
+  .lightbox[open] {
+    @apply flex flex-col;
+  }
+  .lightbox::backdrop {
+    background-color: rgb(0 0 0 / 0.7);
+  }
+  .lightbox__close {
+    @apply absolute left-4 top-4 z-10 flex h-11 w-11 cursor-pointer items-center justify-center border border-line/60 bg-ink p-0 text-xl text-white transition-colors hover:bg-white hover:text-ink focus-visible:bg-white focus-visible:text-ink;
+  }
+  .lightbox__counter {
+    @apply absolute right-4 top-4 border border-line/30 bg-ink px-3 py-2 text-[10px] uppercase tracking-[0.2em] text-white/60;
+  }
+  .lightbox__stage {
+    @apply flex min-h-0 flex-1 flex-col items-center justify-center px-4 pb-4 pt-20 md:px-16;
+  }
+  .lightbox__media {
+    @apply block min-h-0 w-full flex-1 bg-black object-contain;
+  }
+  .lightbox__caption {
+    @apply mt-3 max-w-3xl text-center text-sm leading-relaxed text-white/80;
+  }
+  .lightbox__thumbnails {
+    @apply m-0 flex list-none gap-2 overflow-x-auto border-t border-line/30 bg-ink p-3;
+  }
+  .lightbox__thumbnails > li {
+    @apply shrink-0;
+  }
+  .lightbox__thumbnail {
+    @apply relative block h-12 w-20 cursor-pointer overflow-hidden border border-line/30 bg-black p-0 opacity-50 transition-opacity hover:opacity-100 focus-visible:opacity-100 sm:h-16 sm:w-28;
+  }
+  .lightbox__thumbnail--active {
+    @apply border-white opacity-100;
+  }
+  .lightbox__thumbnail-media {
+    @apply pointer-events-none block h-full w-full object-cover;
+  }
+  .lightbox__thumbnail-icon {
+    @apply absolute inset-0 flex items-center justify-center bg-ink/40 text-lg text-white;
   }
   .detail__columns {
     @apply grid gap-8 md:grid-cols-2;

@@ -1,5 +1,14 @@
 # Histórico de alterações
 
+## Visualizador de mídia na galeria
+
+- Novo componente cliente `MediaGallery` (`components/media-viewer.tsx`): clicar numa imagem da galeria (ou no botão "Ampliar" de um vídeo) abre a mídia em tela cheia, com fundo escuro e botão "X" no canto superior esquerdo.
+- Abaixo da mídia, uma faixa de miniaturas lista todas as imagens e vídeos do projeto; a troca acontece apenas ao clicar numa miniatura (sem rotação automática). Um contador mostra a posição atual.
+- Usa o elemento nativo `<dialog>`: Esc fecha, o foco fica preso no visualizador e volta ao item clicado ao fechar. Clicar na área escura ao redor da mídia também fecha, e a página de fundo não rola enquanto o visualizador está aberto.
+- Trocar de mídia ou fechar o visualizador interrompe o vídeo em reprodução.
+- `components/gallery.tsx` continua no servidor: resolve endereços e traduz legendas antes de entregá-los ao componente cliente.
+- Novas chaves de idioma: `galleryViewer`, `galleryClose`, `galleryThumbnails`, `galleryExpand`.
+
 ## Certificações
 
 - Nova pasta `certifications/`, com um JSON por certificação, lida no build como `projects/`.
