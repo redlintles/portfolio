@@ -151,12 +151,42 @@ Cada arquivo `certifications/*.json` define uma certificação, exibida na seç�
 
 O build falha com uma mensagem indicando o campo quando o JSON tem formato inválido, nota fora do intervalo, data inexistente ou status incompatível com o resultado. Outros formatos de resultado (por exemplo, níveis A1–C2) exigem um novo `type` em `lib/validation.mjs`, `lib/content.ts` e `components/certifications.tsx`.
 
+## Cursos
+
+Cada arquivo `courses/*.json` define um curso, exibido na seção de formação da Home, entre a lista de formação e as certificações. Sem arquivos (ou sem a pasta), o bloco não aparece.
+
+```json
+{
+  "slug": "nodejs-complete-guide",
+  "name": "NodeJS - The Complete Guide (MVC, REST APIs, GraphQL, Deno)",
+  "url": "https://www.udemy.com/course/nodejs-the-complete-guide",
+  "platform": "Udemy",
+  "instructor": "Maximilian Schwarzmüller",
+  "duration_hours": 40.5,
+  "language": "en",
+  "status": "completed",
+  "image": "/images/courses/nodejs.svg"
+}
+```
+
+- `name`, `platform` e `instructor` são nomes oficiais e aparecem iguais nos três idiomas.
+- `url`: página HTTPS do curso, aberta em nova guia pelo botão "Ver curso".
+- `duration_hours`: número positivo; decimais usam ponto no JSON (`42.5`) e aparecem no formato de cada idioma ("42,5 h" em português).
+- `language`: idioma em que o curso é ministrado: `pt-BR`, `en` ou `es`. O nome exibido vem de `courses.languages` nos arquivos de idioma.
+- `status`: `completed` ou `in_progress`.
+- `image`: caminho de uma imagem dentro de `public/`, começando com `/`. As ilustrações atuais ficam em `public/images/courses/` e mantêm as cores, em contraste com o restante da página.
+
+Os cursos aparecem do mais longo para o mais curto (empate em ordem alfabética). O título do bloco mostra a quantidade de cursos e a soma das horas. Cada cartão exibe ilustração, plataforma, nome e duração; no hover ou no foco do teclado, um overlay cobre o cartão com instrutor, duração, idioma, plataforma, status e o botão do curso. Em telas de toque, essas informações ficam sempre visíveis abaixo do nome.
+
+O build falha com uma mensagem indicando o campo quando o JSON tem link sem HTTPS, duração inválida, idioma ou status desconhecido, ou imagem inexistente. A validação fica em `lib/validation.mjs` (`validateCourse`, `validateCourseAssets`), usada pelo build, por `scripts/validate.mjs` e pelos testes em `tests/courses.test.mjs`.
+
 ## Textos e configurações
 
 - `locale/pt-BR.json`, `locale/en.json`, `locale/es.json`: todos os textos traduzidos, biografia e qualificações.
 - `locale/site.json`: contatos, notas das tecnologias e referência da fotografia.
 - `projects/*.json`: projetos, tecnologias, mídias e links.
 - `certifications/*.json`: certificações e seus resultados.
+- `courses/*.json`: cursos, com link, instrutor, duração, idioma e ilustração.
 - `public/assets/`: imagens dos projetos, referenciadas pelo nome em `image_links`.
 - `app/globals.css`: estilos BEM com `@apply`, responsividade, foco visível e redução de movimento.
 

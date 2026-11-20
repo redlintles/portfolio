@@ -1,5 +1,15 @@
 # Histórico de alterações
 
+## Cursos
+
+- Nova pasta `courses/`, com um JSON por curso (nome, link, plataforma, instrutor, duração em horas, idioma, status e ilustração), lida no build como `certifications/`. Dez cursos da Udemy cadastrados.
+- Novo componente `Courses` (`components/courses.tsx`), exibido na seção de formação da Home, entre a lista de formação e as certificações. O título mostra a quantidade de cursos e o total de horas, formatado no padrão de cada idioma.
+- Cartões retangulares com ilustração colorida, plataforma, nome e duração. No hover ou no foco do teclado, um overlay cobre o cartão com instrutor, duração, idioma, plataforma, status e o botão "Ver curso" (nova guia). Em telas sem hover, as informações ficam visíveis abaixo do nome.
+- Dez ilustrações vetoriais originais em `public/images/courses/`, uma por assunto (terminal Linux, topologia de rede, rotas REST e MVC, containers e cluster, grid do Bootstrap, aninhamento SCSS, árvore de componentes React, tipos TypeScript, event loop JavaScript e classes utilitárias do Tailwind). Sem fotos ou marcas de terceiros; créditos em `ASSETS.md`.
+- Validação em `lib/validation.mjs` (`validateCourse`, `validateCourseAssets`), usada pelo build, por `scripts/validate.mjs` e pelos testes em `tests/courses.test.mjs`.
+- Estilos BEM `courses`, `courses__heading`, `courses__summary`, `courses__list`, `course` e seus elementos em `app/globals.css`.
+- Novas chaves de idioma em `courses`.
+
 ## Visualizador de mídia na galeria
 
 - Novo componente cliente `MediaGallery` (`components/media-viewer.tsx`): clicar numa imagem da galeria (ou no botão "Ampliar" de um vídeo) abre a mídia em tela cheia, com fundo escuro e botão "X" no canto superior esquerdo.
