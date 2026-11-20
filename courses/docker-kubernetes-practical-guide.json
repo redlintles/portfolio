@@ -1,0 +1,11 @@
+{
+  "slug": "docker-kubernetes-practical-guide",
+  "name": "Docker & Kubernetes: The Practical Guide",
+  "url": "https://www.udemy.com/course/docker-kubernetes-the-practical-guide/",
+  "platform": "Udemy",
+  "instructor": "Maximilian Schwarzmüller",
+  "duration_hours": 23.5,
+  "language": "en",
+  "status": "completed",
+  "image": "/images/courses/docker-kubernetes.svg"
+}

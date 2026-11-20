@@ -1,0 +1,11 @@
+{
+  "slug": "nodejs-complete-guide",
+  "name": "NodeJS - The Complete Guide (MVC, REST APIs, GraphQL, Deno)",
+  "url": "https://www.udemy.com/course/nodejs-the-complete-guide",
+  "platform": "Udemy",
+  "instructor": "Maximilian Schwarzmüller",
+  "duration_hours": 40.5,
+  "language": "en",
+  "status": "completed",
+  "image": "/images/courses/nodejs.svg"
+}
