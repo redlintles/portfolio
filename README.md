@@ -78,6 +78,8 @@ Cada item de `image_links` e `video_links` é um objeto com:
 
 As descrições devem existir e ser não vazias nos três arquivos de idioma. Na página de detalhes, a seção **Galeria** mostra as imagens num grid de quadros 16:9 de tamanho fixo (a imagem é ajustada sem cortes); a descrição traduzida é o `alt` e aparece como legenda no hover ou foco do teclado, e fica sempre visível em telas de toque. Os vídeos aparecem abaixo, com controles nativos em tema escuro e a descrição como legenda. A primeira imagem ilustra o cartão. Links locais recebem automaticamente o prefixo do GitHub Pages.
 
+Clicar numa imagem (ou no botão **Ampliar** de um vídeo) abre o visualizador em tela cheia (`components/media-viewer.tsx`), com fundo escuro, botão de fechar no canto superior esquerdo, contador de posição e uma faixa de miniaturas com todas as imagens e vídeos do projeto, nessa ordem. A mídia nunca troca sozinha: troca pelas miniaturas, pelas setas laterais ou pelas teclas ← e → do teclado, voltando ao início depois da última. Com um vídeo focado, as teclas de seta continuam controlando o vídeo. Esc, o botão de fechar ou um clique na área escura fecham o visualizador; trocar de mídia ou fechar interrompe o vídeo em reprodução. O visualizador usa o elemento nativo `<dialog>`, que prende o foco do teclado enquanto aberto e o devolve ao item clicado ao fechar.
+
 Imagens aceitam três formatos:
 
 - **Nome de arquivo** (recomendado): coloque a imagem em `public/assets/` e escreva no JSON só o nome, como `tela.png`. Subpastas são permitidas para organizar, como `meu-projeto/tela.png`. O projeto junta o nome com `/assets/` e acrescenta o prefixo do GitHub Pages. Espaços e acentos são aceitos. Extensões válidas: `png`, `jpg`, `jpeg`, `webp`, `gif`, `avif` e `svg`.
@@ -183,7 +185,7 @@ npm run check
 node scripts/verify-export.mjs
 ```
 
-Os testes verificam contratos de entrada, esquemas de URL e resolução de traduções. `test:media-export` cria uma cópia temporária do projeto, adiciona múltiplas imagens e vídeos de teste e verifica o HTML real exportado nos três idiomas. Cobre legendas, textos alternativos, links de vídeo, Base64, prioridade sobre a ilustração e caminhos do GitHub Pages. A cópia é removida ao final; os JSONs do portfólio não são alterados. O build valida slugs únicos, traduções e estrutura dos JSONs antes de gerar páginas. O TypeScript usa modo estrito. A navegação, os filtros e as tecnologias têm operação por teclado; os destaques mantêm ações visíveis em telas sem hover.
+Os testes verificam contratos de entrada, esquemas de URL e resolução de traduções. `test:media-export` cria uma cópia temporária do projeto, adiciona múltiplas imagens e vídeos de teste e verifica o HTML real exportado nos três idiomas. Cobre legendas, textos alternativos, links de vídeo, os botões que abrem o visualizador de mídia, Base64, prioridade sobre a ilustração e caminhos do GitHub Pages. A cópia é removida ao final; os JSONs do portfólio não são alterados. O build valida slugs únicos, traduções e estrutura dos JSONs antes de gerar páginas. O TypeScript usa modo estrito. A navegação, os filtros, as tecnologias e o visualizador de mídia têm operação por teclado; os destaques mantêm ações visíveis em telas sem hover.
 
 Se o build foi gerado com um prefixo, informe o mesmo `NEXT_PUBLIC_BASE_PATH` ao executar `scripts/verify-export.mjs`.
 

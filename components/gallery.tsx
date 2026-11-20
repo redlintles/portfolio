@@ -36,6 +36,8 @@ export function ProjectGallery({ project, copy }: { project: Project; copy: Dict
     close: copy.galleryClose,
     thumbnails: copy.galleryThumbnails,
     expand: copy.galleryExpand,
+    previous: copy.galleryPrevious,
+    next: copy.galleryNext,
   };
   return (
     <section className="gallery" aria-labelledby="project-gallery">

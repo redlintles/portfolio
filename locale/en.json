@@ -78,6 +78,8 @@
   "galleryClose": "Close gallery",
   "galleryThumbnails": "Gallery thumbnails",
   "galleryExpand": "Expand",
+  "galleryPrevious": "Previous media",
+  "galleryNext": "Next media",
   "back": "Back to projects",
   "projectsTitle": "Projects & experiments.",
   "projectsBody": "Tools, applications and explorations from my learning journey.",

@@ -434,7 +434,17 @@
     @apply absolute right-4 top-4 border border-line/30 bg-ink px-3 py-2 text-[10px] uppercase tracking-[0.2em] text-white/60;
   }
   .lightbox__stage {
-    @apply flex min-h-0 flex-1 flex-col items-center justify-center px-4 pb-4 pt-20 md:px-16;
+    @apply relative flex min-h-0 flex-1 flex-col items-center justify-center px-4 pb-4 pt-20 md:px-20;
+  }
+  /* Square arrows centred on the sides; on small screens they overlay the media edges. */
+  .lightbox__arrow {
+    @apply absolute top-1/2 z-10 flex h-12 w-12 -translate-y-1/2 cursor-pointer items-center justify-center border border-line/60 bg-ink/80 p-0 text-2xl text-white transition-colors hover:bg-white hover:text-ink focus-visible:bg-white focus-visible:text-ink;
+  }
+  .lightbox__arrow--previous {
+    @apply left-4;
+  }
+  .lightbox__arrow--next {
+    @apply right-4;
   }
   .lightbox__media {
     @apply block min-h-0 w-full flex-1 bg-black object-contain;
@@ -444,6 +454,23 @@
   }
   .lightbox__thumbnails {
     @apply m-0 flex list-none gap-2 overflow-x-auto border-t border-line/30 bg-ink p-3;
+    /* Thin, square, monochrome scrollbar (Firefox and current Chromium). */
+    scrollbar-width: thin;
+    scrollbar-color: #cccccc66 transparent;
+  }
+  /* Same look for WebKit-based browsers (Safari and older Chromium). */
+  .lightbox__thumbnails::-webkit-scrollbar {
+    height: 6px;
+  }
+  .lightbox__thumbnails::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .lightbox__thumbnails::-webkit-scrollbar-thumb {
+    background: #cccccc66;
+    border-radius: 0;
+  }
+  .lightbox__thumbnails::-webkit-scrollbar-thumb:hover {
+    background: #cccccc;
   }
   .lightbox__thumbnails > li {
     @apply shrink-0;

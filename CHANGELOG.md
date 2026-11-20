@@ -8,6 +8,10 @@
 - Trocar de mídia ou fechar o visualizador interrompe o vídeo em reprodução.
 - `components/gallery.tsx` continua no servidor: resolve endereços e traduz legendas antes de entregá-los ao componente cliente.
 - Novas chaves de idioma: `galleryViewer`, `galleryClose`, `galleryThumbnails`, `galleryExpand`.
+- Setas laterais quadradas (anterior/próxima) e teclas ← → do teclado também trocam a mídia, voltando ao início após a última. Com um vídeo focado, as setas do teclado continuam avançando o vídeo. Novas chaves: `galleryPrevious`, `galleryNext`.
+- Barra de rolagem das miniaturas fina, quadrada e monocromática (`scrollbar-width`/`scrollbar-color` e `::-webkit-scrollbar`).
+- `test:media-export` voltou a passar: as legendas das imagens agora são `<span>` dentro de botões, e o teste também confere os botões que abrem o visualizador e o `<dialog>`.
+- README: a seção de mídias descreve o visualizador, as setas, o teclado e o fechamento.
 
 ## Textforge em destaque
 

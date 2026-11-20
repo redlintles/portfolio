@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { FiMaximize2, FiPlay, FiX } from "react-icons/fi";
+import type { KeyboardEvent } from "react";
+import { FiChevronLeft, FiChevronRight, FiMaximize2, FiPlay, FiX } from "react-icons/fi";
 import { ExternalLink } from "@/components/external-link";
 
 /** One screenshot or video, with its address already resolved and caption translated. */
@@ -21,6 +22,8 @@ export type ViewerLabels = {
   close: string;
   thumbnails: string;
   expand: string;
+  previous: string;
+  next: string;
 };
 
 /**
@@ -34,8 +37,9 @@ function posterFrame(src: string): string {
 /**
  * Gallery grid plus a full-screen viewer. Clicking a screenshot (or the expand button of a
  * video) opens a modal `<dialog>` with the selected media enlarged, a dark backdrop, a close
- * button in the top-left corner and a row of thumbnails for every image and video. The viewer
- * never advances on its own: media only changes when a thumbnail is clicked.
+ * button in the top-left corner, side arrows and a row of thumbnails for every image and video.
+ * The viewer never advances on its own: media changes through the thumbnails, the side arrows
+ * or the keyboard's left and right arrow keys, wrapping around at both ends.
  *
  * The native `<dialog>` provides the focus trap, the Esc key and focus restoration on close.
  */
@@ -64,6 +68,26 @@ export function MediaGallery({ media, labels }: { media: ViewerMedia[]; labels: 
   /** Close through the dialog so the Esc key and the button share the `close` handler. */
   function closeViewer() {
     dialogRef.current?.close();
+  }
+
+  /** Move `step` positions (-1 or 1), wrapping from the last item to the first and back. */
+  function moveBy(step: number) {
+    setActive((index) => (index === null ? null : (index + step + media.length) % media.length));
+  }
+
+  /**
+   * Left and right arrow keys switch media while the viewer is open. A focused video keeps
+   * the arrows for seeking, as the native player expects.
+   */
+  function handleKeyDown(event: KeyboardEvent<HTMLDialogElement>) {
+    if (event.target instanceof HTMLVideoElement) return;
+    if (event.key === "ArrowLeft") {
+      event.preventDefault();
+      moveBy(-1);
+    } else if (event.key === "ArrowRight") {
+      event.preventDefault();
+      moveBy(1);
+    }
   }
 
   const current = active === null ? null : media[active];
@@ -135,6 +159,7 @@ export function MediaGallery({ media, labels }: { media: ViewerMedia[]; labels: 
         ref={dialogRef}
         aria-label={labels.viewer}
         onClose={() => setActive(null)}
+        onKeyDown={handleKeyDown}
       >
         {current !== null && active !== null && (
           <>
@@ -174,6 +199,28 @@ export function MediaGallery({ media, labels }: { media: ViewerMedia[]; labels: 
                 </video>
               )}
               <figcaption className="lightbox__caption">{current.description}</figcaption>
+
+              {/* Side arrows appear only when there is something to switch to. */}
+              {media.length > 1 && (
+                <>
+                  <button
+                    className="lightbox__arrow lightbox__arrow--previous"
+                    type="button"
+                    aria-label={labels.previous}
+                    onClick={() => moveBy(-1)}
+                  >
+                    <FiChevronLeft aria-hidden="true" />
+                  </button>
+                  <button
+                    className="lightbox__arrow lightbox__arrow--next"
+                    type="button"
+                    aria-label={labels.next}
+                    onClick={() => moveBy(1)}
+                  >
+                    <FiChevronRight aria-hidden="true" />
+                  </button>
+                </>
+              )}
             </figure>
 
             <ul className="lightbox__thumbnails" ref={thumbnailsRef} aria-label={labels.thumbnails}>
