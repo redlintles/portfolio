@@ -6,3 +6,5 @@
 - Capturas adicionadas posteriormente devem ser próprias ou ter autorização compatível.
 
 - `public/images/projects/*.svg`: seis composições vetoriais originais criadas para este portfólio, representando pipelines, integração entre ambientes, APIs, terminal e containers. Sem fotografias ou marcas de terceiros; podem ser usadas e modificadas neste projeto. São ilustrações conceituais, identificadas na interface, e não capturas dos programas.
+
+- `public/assets/textforge/`: capturas de terminal e vídeos gravados com VHS (Charm) a partir dos programas reais do TextForge (txf, txfg e bindings), e capturas da documentação gerada pelo rustdoc. `crates-io.webp` é uma captura da página pública do pacote no crates.io, mostrando o próprio projeto.

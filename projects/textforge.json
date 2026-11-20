@@ -3,12 +3,125 @@
   "type": "Primary",
   "project_name": "projects.textforge.project_name",
   "description": "projects.textforge.description",
-  "technologies": ["Rust"],
-  "image_links": [],
+  "technologies": [
+    "Rust",
+    "Python",
+    "PyO3",
+    "Node.js",
+    "TypeScript",
+    "napi-rs",
+    "Rayon",
+    "Serde",
+    "Clap",
+    "GitHub Actions"
+  ],
+  "image_links": [
+    {
+      "link": "textforge/cli-logs.webp",
+      "description": "projects.textforge.media.cli_logs"
+    },
+    {
+      "link": "textforge/cli-quickstart.webp",
+      "description": "projects.textforge.media.cli_quickstart"
+    },
+    {
+      "link": "textforge/language-control-flow.webp",
+      "description": "projects.textforge.media.language_control_flow"
+    },
+    {
+      "link": "textforge/errors-traceback.webp",
+      "description": "projects.textforge.media.errors_traceback"
+    },
+    {
+      "link": "textforge/errors-tryi.webp",
+      "description": "projects.textforge.media.errors_tryi"
+    },
+    {
+      "link": "textforge/debug-trace.webp",
+      "description": "projects.textforge.media.debug_trace"
+    },
+    {
+      "link": "textforge/watchers-report.webp",
+      "description": "projects.textforge.media.watchers_report"
+    },
+    {
+      "link": "textforge/bytecode-roundtrip.webp",
+      "description": "projects.textforge.media.bytecode_roundtrip"
+    },
+    {
+      "link": "textforge/read-modes.webp",
+      "description": "projects.textforge.media.read_modes"
+    },
+    {
+      "link": "textforge/cli-help.webp",
+      "description": "projects.textforge.media.cli_help"
+    },
+    {
+      "link": "textforge/library-rust.webp",
+      "description": "projects.textforge.media.library_rust"
+    },
+    {
+      "link": "textforge/binding-python.webp",
+      "description": "projects.textforge.media.binding_python"
+    },
+    {
+      "link": "textforge/binding-node.webp",
+      "description": "projects.textforge.media.binding_node"
+    },
+    {
+      "link": "textforge/game-list.webp",
+      "description": "projects.textforge.media.game_list"
+    },
+    {
+      "link": "textforge/game-round.webp",
+      "description": "projects.textforge.media.game_round"
+    },
+    {
+      "link": "textforge/game-solved.webp",
+      "description": "projects.textforge.media.game_solved"
+    },
+    {
+      "link": "textforge/tests.webp",
+      "description": "projects.textforge.media.tests"
+    },
+    {
+      "link": "textforge/history.webp",
+      "description": "projects.textforge.media.history"
+    },
+    {
+      "link": "textforge/docs-crate.webp",
+      "description": "projects.textforge.media.docs_crate"
+    },
+    {
+      "link": "textforge/docs-instructions.webp",
+      "description": "projects.textforge.media.docs_instructions"
+    },
+    {
+      "link": "textforge/crates-io.webp",
+      "description": "projects.textforge.media.crates_io"
+    }
+  ],
   "github_repo": "https://github.com/redlintles/textforge",
   "successes": "projects.textforge.successes",
   "project_link": "https://crates.io/crates/textforge",
   "failures": "projects.textforge.failures",
   "illustration_link": "/images/projects/textforge.svg",
-  "video_links": []
+  "video_links": [
+    {
+      "link": "textforge/tour.mp4",
+      "description": "projects.textforge.media.video_tour"
+    },
+    {
+      "link": "textforge/game.mp4",
+      "description": "projects.textforge.media.video_game"
+    },
+    {
+      "link": "textforge/bindings.mp4",
+      "description": "projects.textforge.media.video_bindings"
+    },
+    {
+      "link": "textforge/quality.mp4",
+      "description": "projects.textforge.media.video_quality"
+    }
+  ]
 }

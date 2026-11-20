@@ -122,10 +122,37 @@
   },
   "projects": {
     "textforge": {
-      "project_name": "Textforge",
-      "description": "Batch text processing with simple, descriptive pipelines.",
-      "successes": "A pipeline language implemented in Rust and published as a library on crates.io.",
-      "failures": "Python and Node.js bindings are still in development."
+      "project_name": "TextForge",
+      "description": "A small Rust language for text-processing pipelines: each instruction does one thing, and the output of one is the input of the next. Published on crates.io, with a CLI, bytecode, a game for learning the language, and Python and Node.js bindings.",
+      "successes": "90 instructions (edits, regex, case, encodings, Unicode, lines, files) and control flow with variables, expressions, blocks, conditionals, loops, sections and tryi. Pipelines are written in readable .textforge files, with a fluent Rust builder, or compiled to bytecode. The txf CLI compiles, decompiles, checks, processes per line or per chunk, and returns a different exit status for each kind of failure; errors show their kind, the trace of instructions with file and line, and the parameters that failed, like a traceback. There is a step-by-step debug mode, watchers with a JSON report, parallel batches with Rayon, and disk-spooled processing for texts larger than memory. 16 releases on crates.io since August 2026, over a thousand commits, 1,659 passing tests and doctests (including the official Unicode conformance corpus), every public item documented on docs.rs, 39 guides, audits and reproducible benchmarks. The portable API powers the bindings: textforgers on PyPI (PyO3) and textforge-node on npm (napi-rs, TypeScript, ESM and CommonJS). The txfg game has 30 rounds for learning the language.",
+      "failures": "The whole text is still held in memory. Splitting it into pieces changes the result, because instructions depend on the whole text and on the previous output; disk spooling keeps RAM in check, but some instructions still materialize everything, and streaming that keeps the semantics is still open. Watchers are expensive: in the benchmarks they made runs 51% to 83% slower. The Node.js binding still uses core 0.2.0, while the Python one already follows 0.4.0. Large changes, such as replacing String with Cow<'a, str> in every instruction, broke dozens of tests at once and taught me to refactor in stages. Work paused for about six months in 2026, and a 2.0.0 release published by mistake had to be yanked from crates.io. Next steps: streaming, bringing the Node.js binding up to the current core, and an AI that writes pipelines from a plain-language request and corrects itself with the watcher reports.",
+      "media": {
+        "cli_quickstart": "CLI: a three-instruction pipeline applied by txf",
+        "cli_logs": "Filtering a log: keep the errors, drop dates and duplicates, count the lines",
+        "language_control_flow": "Language: variables, expressions, conditionals, loops and sections",
+        "errors_traceback": "Error report: kind, trace with file and line, parameters and hint",
+        "errors_tryi": "tryi: a failing instruction is skipped and the pipeline goes on",
+        "debug_trace": "--debug mode: the text before and after each step",
+        "watchers_report": "Watchers: per-instruction metrics exported as JSON",
+        "bytecode_roundtrip": "Bytecode: compile, inspect, run, decompile and check",
+        "read_modes": "Read modes: one run per line or per chunk of N characters",
+        "cli_help": "txf CLI help: subcommands and options",
+        "library_rust": "Rust library: fluent builder validated at every step",
+        "binding_python": "Python binding (PyO3): textforgers on PyPI",
+        "binding_node": "Node.js binding (napi-rs): textforge-node on npm",
+        "game_list": "txfg: the game's rounds with difficulty and computed rating",
+        "game_round": "txfg: building the pipeline one instruction at a time",
+        "game_solved": "txfg: round solved, scored by length and time",
+        "tests": "1,659 tests and doctests passing in 40 suites",
+        "history": "Over a thousand commits since May 2025, month by month",
+        "docs_crate": "Crate documentation (rustdoc), with examples",
+        "docs_instructions": "Instruction index in the documentation, with syntax and effect",
+        "crates_io": "TextForge on crates.io",
+        "video_tour": "CLI tour: pipelines, language, errors, debugging, watchers, bytecode and read modes",
+        "video_game": "A match of txfg, the game for learning TextForge",
+        "video_bindings": "The same engine in Rust, Python and Node.js",
+        "video_quality": "Tests and commit history"
+      }
     },
     "inventario-fatec": {
       "project_name": "Fatec Asset Management",

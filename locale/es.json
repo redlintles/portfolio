@@ -122,10 +122,37 @@
   },
   "projects": {
     "textforge": {
-      "project_name": "Textforge",
-      "description": "Procesamiento de texto por lotes con pipelines simples y descriptivos.",
-      "successes": "Un lenguaje de pipelines implementado en Rust y publicado como biblioteca en crates.io.",
-      "failures": "Los bindings para Python y Node.js siguen en desarrollo."
+      "project_name": "TextForge",
+      "description": "Un pequeño lenguaje en Rust para pipelines de procesamiento de texto: cada instrucción hace una sola cosa y la salida de una es la entrada de la siguiente. Publicado en crates.io, con CLI, bytecode, un juego para aprender el lenguaje y bindings para Python y Node.js.",
+      "successes": "90 instrucciones (edición, regex, mayúsculas y minúsculas, codificaciones, Unicode, líneas, archivos) y control de flujo con variables, expresiones, bloques, condicionales, bucles, secciones y tryi. Los pipelines se escriben en archivos .textforge legibles, con un builder fluido en Rust, o se compilan a bytecode. La CLI txf compila, descompila, valida, procesa por línea o por bloques y devuelve un código de salida distinto para cada tipo de fallo; los errores muestran su tipo, la traza de instrucciones con archivo y línea y los parámetros que fallaron, como un traceback. Hay un modo de depuración paso a paso, watchers con informe en JSON, lotes en paralelo con Rayon y procesamiento con volcado a disco para textos más grandes que la memoria. Son 16 publicaciones en crates.io desde agosto de 2026, más de mil commits, 1.659 tests y doctests en verde (incluido el corpus oficial de conformidad Unicode), documentación de todos los elementos públicos en docs.rs, 39 guías, auditorías y benchmarks reproducibles. La API portable sostiene los bindings: textforgers en PyPI (PyO3) y textforge-node en npm (napi-rs, TypeScript, ESM y CommonJS). El juego txfg trae 30 niveles para aprender el lenguaje.",
+      "failures": "El texto completo todavía se mantiene en memoria. Dividirlo en partes cambia el resultado, porque las instrucciones dependen del texto entero y de la salida de la anterior; el volcado a disco evita agotar la RAM, pero algunas instrucciones aún materializan todo, y un streaming que conserve la semántica sigue pendiente. Los watchers son costosos: en los benchmarks hicieron las ejecuciones entre un 51% y un 83% más lentas. El binding de Node.js todavía usa el núcleo 0.2.0, mientras que el de Python ya sigue la 0.4.0. Los cambios grandes, como reemplazar String por Cow<'a, str> en todas las instrucciones, rompieron decenas de tests a la vez y me enseñaron a refactorizar por etapas. El trabajo se detuvo unos seis meses en 2026, y una versión 2.0.0 publicada por error tuvo que retirarse de crates.io. Próximos pasos: streaming, llevar el binding de Node.js a la versión actual del núcleo y una IA que escriba pipelines a partir de un pedido en lenguaje natural y se corrija con los informes de los watchers.",
+      "media": {
+        "cli_quickstart": "CLI: un pipeline de tres instrucciones aplicado por txf",
+        "cli_logs": "Filtrando un log: conserva los errores, quita fechas y duplicados y cuenta las líneas",
+        "language_control_flow": "Lenguaje: variables, expresiones, condicionales, bucles y secciones",
+        "errors_traceback": "Informe de error: tipo, traza con archivo y línea, parámetros y pista",
+        "errors_tryi": "tryi: una instrucción que falla se omite y el pipeline continúa",
+        "debug_trace": "Modo --debug: el texto antes y después de cada paso",
+        "watchers_report": "Watchers: métricas por instrucción exportadas en JSON",
+        "bytecode_roundtrip": "Bytecode: compilar, inspeccionar, ejecutar, descompilar y validar",
+        "read_modes": "Modos de lectura: una ejecución por línea o por bloques de N caracteres",
+        "cli_help": "Ayuda de la CLI txf: subcomandos y opciones",
+        "library_rust": "Biblioteca Rust: builder fluido validado en cada paso",
+        "binding_python": "Binding de Python (PyO3): textforgers en PyPI",
+        "binding_node": "Binding de Node.js (napi-rs): textforge-node en npm",
+        "game_list": "txfg: los niveles del juego con dificultad y nota calculada",
+        "game_round": "txfg: armando el pipeline instrucción por instrucción",
+        "game_solved": "txfg: nivel resuelto, puntuado por tamaño y tiempo",
+        "tests": "1.659 tests y doctests en verde en 40 suites",
+        "history": "Más de mil commits desde mayo de 2025, mes a mes",
+        "docs_crate": "Documentación del crate (rustdoc), con ejemplos",
+        "docs_instructions": "Índice de instrucciones en la documentación, con sintaxis y efecto",
+        "crates_io": "TextForge en crates.io",
+        "video_tour": "Recorrido por la CLI: pipelines, lenguaje, errores, depuración, watchers, bytecode y modos de lectura",
+        "video_game": "Una partida de txfg, el juego para aprender TextForge",
+        "video_bindings": "El mismo motor en Rust, Python y Node.js",
+        "video_quality": "Tests e historial de commits"
+      }
     },
     "inventario-fatec": {
       "project_name": "Gestión Patrimonial Fatec",

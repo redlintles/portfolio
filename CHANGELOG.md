@@ -1,5 +1,10 @@
 # Histórico de alterações
 
+## Textforge em destaque
+
+- `projects/textforge.json` ganhou 21 capturas e 4 vídeos gravados com VHS em `public/assets/textforge/`: CLI, linguagem, relatórios de erro, `tryi`, depuração, watchers, bytecode, modos de leitura, biblioteca Rust, bindings de Python e Node.js, o jogo `txfg`, testes, histórico de commits e documentação.
+- Textos de descrição, conquistas e desafios reescritos nos três idiomas, com legendas para todas as mídias.
+
 ## Visualizador de mídia na galeria
 
 - Novo componente cliente `MediaGallery` (`components/media-viewer.tsx`): clicar numa imagem da galeria (ou no botão "Ampliar" de um vídeo) abre a mídia em tela cheia, com fundo escuro e botão "X" no canto superior esquerdo.
