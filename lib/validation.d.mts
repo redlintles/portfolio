@@ -13,3 +13,5 @@ export function validateCertificationTranslations(
   certification: unknown,
   locales: Record<string, unknown>,
 ): void;
+export function validateCourse(course: unknown): void;
+export function validateCourseAssets(course: unknown, publicDirectory: string): void;

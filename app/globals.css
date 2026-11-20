@@ -313,6 +313,64 @@
   .certification__verify {
     @apply mt-auto self-start;
   }
+  /* Courses: illustrated cards whose details sit in an overlay (see the hover media query). */
+  .courses {
+    @apply mt-12;
+  }
+  .courses__heading {
+    @apply mb-6 flex flex-wrap items-end justify-between gap-4;
+  }
+  .courses__summary {
+    @apply text-xs text-white/60;
+  }
+  .courses__list {
+    @apply grid gap-4 sm:grid-cols-2 lg:grid-cols-4 2xl:grid-cols-5;
+  }
+  .course {
+    @apply relative flex h-full flex-col overflow-hidden border border-line/40 bg-panel;
+  }
+  /* Illustrations keep their colors (no grayscale) to contrast with the monochrome page. */
+  .course__image {
+    @apply block aspect-video w-full border-b border-line/20 object-cover;
+  }
+  .course__body {
+    @apply flex flex-col gap-2 p-5;
+  }
+  .course__platform {
+    @apply text-[10px] uppercase tracking-[0.2em] text-white/60;
+  }
+  .course__name {
+    @apply text-base font-medium leading-snug;
+  }
+  .course__hours {
+    @apply text-xs text-white/60;
+  }
+  /* Default (touch screens): details stay visible at the bottom of the card. */
+  .course__overlay {
+    @apply mt-auto flex flex-col gap-4 border-t border-line/20 p-5;
+  }
+  /* The name repeated in the overlay is only needed when the overlay covers the card. */
+  .course__overlay-title {
+    @apply hidden;
+  }
+  .course__details {
+    @apply grid grid-cols-2 gap-px border border-line/30 bg-line/30;
+  }
+  .course__detail {
+    @apply bg-ink px-3 py-2;
+  }
+  .course__detail--wide {
+    @apply col-span-2;
+  }
+  .course__detail dt {
+    @apply text-[9px] uppercase tracking-[0.15em] text-white/60;
+  }
+  .course__detail dd {
+    @apply mt-1 text-xs;
+  }
+  .course__link {
+    @apply self-start;
+  }
   .footer {
     @apply border-t border-line/40;
   }
@@ -569,6 +627,24 @@
   }
   .gallery__item:hover .gallery__caption--reveal,
   .gallery__item:focus-visible .gallery__caption--reveal {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  /* Course cards reserve room for the overlay, which covers them on hover or keyboard focus. */
+  .course {
+    @apply min-h-80;
+  }
+  .course__overlay {
+    @apply absolute inset-0 mt-0 justify-end border-t-0 bg-ink;
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity 180ms, transform 180ms;
+  }
+  .course__overlay-title {
+    @apply block text-sm font-medium leading-snug;
+  }
+  .course:hover .course__overlay,
+  .course:focus-within .course__overlay {
     opacity: 1;
     transform: translateY(0);
   }

@@ -58,6 +58,26 @@
     "verify": "Verificar resultado",
     "items": {}
   },
+  "courses": {
+    "title": "Cursos",
+    "summary": "{count} cursos · {hours} horas de estudio",
+    "hours": "{hours} h",
+    "instructor": "Instructor",
+    "duration": "Duración",
+    "language": "Idioma",
+    "platform": "Plataforma",
+    "statusLabel": "Estado",
+    "status": {
+      "completed": "Completado",
+      "in_progress": "En curso"
+    },
+    "languages": {
+      "pt-BR": "Portugués (BR)",
+      "en": "Inglés",
+      "es": "Español"
+    },
+    "open": "Ver curso"
+  },
   "contactTitle": "¿Construimos algo?",
   "contactBody": "Para hablar de software, compartir una idea o conocer mejor mi trabajo.",
   "contactAction": "Hablemos",

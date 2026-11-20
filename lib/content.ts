@@ -6,6 +6,8 @@ import es from "@/locale/es.json";
 import {
   validateCertification,
   validateCertificationTranslations,
+  validateCourse,
+  validateCourseAssets,
   validateProject,
   validateProjectAssets,
   validateProjectTranslations,
@@ -141,4 +143,41 @@ export function certifications(): Certification[] {
       validateCertificationTranslations(certification, { "pt-BR": pt, en, es });
       return certification as Certification;
     });
+}
+
+/** Course metadata loaded from the courses directory. */
+export type Course = {
+  slug: string;
+  /** Official course name, shown as is in every language. */
+  name: string;
+  /** HTTPS page of the course, opened by the "View course" button. */
+  url: string;
+  platform: string;
+  instructor: string;
+  /** Total length in hours; decimals such as 42.5 are allowed. */
+  duration_hours: number;
+  /** Language the course is taught in; its name is translated in the card. */
+  language: Language;
+  status: "completed" | "in_progress";
+  /** Root-relative image inside `public/`, such as `/images/courses/linux.svg`. */
+  image: string;
+};
+
+/**
+ * Read and validate each course at build time; a missing directory means none.
+ * Longer courses come first, and equal durations fall back to alphabetical order.
+ */
+export function courses(): Course[] {
+  const directory = path.join(process.cwd(), "courses");
+  if (!fs.existsSync(directory)) return [];
+  return fs
+    .readdirSync(directory)
+    .filter((file) => file.endsWith(".json"))
+    .map((file) => {
+      const course: unknown = JSON.parse(fs.readFileSync(path.join(directory, file), "utf8"));
+      validateCourse(course);
+      validateCourseAssets(course, path.join(process.cwd(), "public"));
+      return course as Course;
+    })
+    .sort((a, b) => b.duration_hours - a.duration_hours || a.name.localeCompare(b.name));
 }
