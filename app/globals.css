@@ -143,10 +143,15 @@
     @apply grid gap-4 sm:grid-cols-2 lg:grid-cols-3;
   }
   .project-card {
-    @apply relative flex min-h-60 flex-col justify-between overflow-hidden border border-line/40 bg-panel;
+    @apply relative flex min-h-60 flex-col overflow-hidden border border-line/40 bg-panel;
   }
+  /* Wraps the visual and its optional caption; the caption is positioned over the image. */
+  .project-card__media {
+    @apply relative;
+  }
+  /* Fixed visual height keeps every title in a row on the same line, with or without a screenshot. */
   .project-card__visual {
-    @apply flex min-h-32 items-center justify-between gap-5 overflow-hidden border-b border-line/20 p-5 text-white/35;
+    @apply flex h-40 items-center justify-between gap-5 overflow-hidden border-b border-line/20 p-5 text-white/35;
     background-image: linear-gradient(
       125deg,
       transparent 45%,
@@ -162,13 +167,23 @@
     @apply max-w-32 text-right font-mono text-[10px] uppercase tracking-wider;
   }
   .project-card__visual img {
-    @apply h-40 w-full object-cover grayscale;
+    @apply h-full w-full object-cover grayscale;
   }
+  /* Cards without media get a faint blueprint grid instead of a bare panel. */
+  .project-card__visual--placeholder {
+    @apply bg-ink/40;
+    background-image:
+      linear-gradient(#cccccc0f 1px, transparent 1px),
+      linear-gradient(90deg, #cccccc0f 1px, transparent 1px);
+    background-size: 24px 24px;
+    background-position: -1px -1px;
+  }
+  /* Body grows to fill the card so titles align at the top across a row. */
   .project-card__body {
-    @apply p-5;
+    @apply flex flex-1 flex-col p-5;
   }
   .project-card__caption {
-    @apply mb-3 text-[9px] uppercase tracking-widest text-white/50;
+    @apply absolute bottom-0 left-0 border-r border-t border-line/20 bg-ink/90 px-3 py-1.5 text-[9px] uppercase tracking-widest text-white/60;
   }
   .project-card__heading {
     @apply flex items-start justify-between gap-3;
@@ -176,17 +191,18 @@
   .project-card__technologies {
     @apply mt-2 text-[10px] text-white/50;
   }
+  /* Fills the rest of the body: text sits under the title, the button is pinned to the bottom. */
   .project-card__reveal {
-    @apply mt-5;
+    @apply flex flex-1 flex-col items-start pt-5;
+  }
+  .project-card__reveal > .button {
+    @apply mt-auto;
   }
   .project-card__reveal > p {
-    @apply mb-5 text-sm leading-relaxed text-white/70;
-  }
-  .project-card--featured {
-    @apply min-h-80;
+    @apply mb-5 line-clamp-3 text-sm leading-relaxed text-white/70;
   }
   .project-card--featured .project-card__visual {
-    @apply min-h-40;
+    @apply h-48;
   }
   .metro-grid {
     @apply mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4;
@@ -428,10 +444,18 @@
 
 /* Reveal summaries only when hover is available; touch users always see the actions. */
 @media (hover: hover) and (pointer: fine) {
+  /* Featured summaries become a full-card overlay, so hidden text never leaves an empty area. */
   .project-card--featured .project-card__reveal {
+    @apply absolute inset-0 m-0 flex flex-col items-start justify-end bg-ink p-5;
     opacity: 0;
     transform: translateY(8px);
     transition: opacity 180ms, transform 180ms;
+  }
+  .project-card--featured .project-card__reveal > p {
+    @apply line-clamp-[8];
+  }
+  .project-card--featured .project-card__reveal > .button {
+    @apply mt-0;
   }
   .project-card--featured:hover .project-card__reveal,
   .project-card--featured:focus-within .project-card__reveal {

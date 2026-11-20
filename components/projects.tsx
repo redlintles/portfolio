@@ -30,25 +30,36 @@ export function ProjectCard({
   else if (project.illustration_link) src = mediaUrl(project.illustration_link);
   return (
     <article className={`project-card${featured ? " project-card--featured" : ""}`}>
-      <div className="project-card__visual" aria-hidden="true">
-        {src ? (
-          <img src={src} alt="" loading="lazy" />
-        ) : (
-          <>
-            <FiCode />
-            <span>{project.technologies.join(" / ")}</span>
-          </>
-        )}
-      </div>
-      <div className="project-card__body">
+      {/* Media block keeps the caption over the image so every title starts at the same height. */}
+      <div className="project-card__media">
+        <div
+          className={`project-card__visual${src ? "" : " project-card__visual--placeholder"}`}
+          aria-hidden="true"
+        >
+          {src ? (
+            <img src={src} alt="" loading="lazy" />
+          ) : (
+            <>
+              <FiCode />
+              {project.technologies.length > 0 && (
+                <span>{project.technologies.join(" / ")}</span>
+              )}
+            </>
+          )}
+        </div>
         {!project.image_links.length && project.illustration_link && (
           <p className="project-card__caption">{copy.illustration}</p>
         )}
+      </div>
+      <div className="project-card__body">
         <div className="project-card__heading">
           <h3>{text.project_name}</h3>
           <FiArrowUpRight aria-hidden="true" />
         </div>
-        <p className="project-card__technologies">{project.technologies.join(" · ")}</p>
+        {project.technologies.length > 0 && (
+          <p className="project-card__technologies">{project.technologies.join(" · ")}</p>
+        )}
+        {/* On hover-capable screens featured cards show this as an overlay, so it reserves no space. */}
         <div className="project-card__reveal">
           <p>{text.description}</p>
           <Link className="button" href={`/${language}/projects/${project.slug}/`}>
