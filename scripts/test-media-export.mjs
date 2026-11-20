@@ -97,8 +97,15 @@ try {
     );
     for (const caption of [media.pipeline, media.sample]) {
       assert.ok(html.includes(`alt="${caption}"`), `Missing image alternative: ${language}`);
-      assert.ok(html.includes(`>${caption}</figcaption>`), `Missing image caption: ${language}`);
+      // Each screenshot is a button that opens the media viewer; its caption is a hover label.
+      assert.ok(html.includes(`>${caption}</span>`), `Missing image caption: ${language}`);
     }
+    assert.equal(
+      (html.match(/class="gallery__item gallery__trigger"/g) || []).length,
+      2,
+      "Each screenshot opens the media viewer",
+    );
+    assert.ok(html.includes('class="lightbox"'), "The media viewer dialog is rendered");
     assert.ok(
       html.includes('src="/media-test/assets/teste/demo.mp4"'),
       "Local video resolves inside assets with basePath",
@@ -127,7 +134,7 @@ try {
     );
   }
   console.log(
-    "Media export passed: asset-folder images, multiple videos, translated captions, Base64, fallback priority and basePath.",
+    "Media export passed: asset-folder images, multiple videos, translated captions, media viewer, Base64, fallback priority and basePath.",
   );
 } finally {
   fs.rmSync(fixture, { recursive: true, force: true });
