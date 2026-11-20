@@ -4,6 +4,13 @@ import { dictionary, isLanguage } from "@/lib/content";
 import site from "@/locale/site.json";
 import { ExternalLink } from "@/components/external-link";
 
+/** Tab title "<page> · João Paulo", using the page's navigation label. */
+export async function generateMetadata({ params }: { params: Promise<{ language: string }> }) {
+  const { language } = await params;
+  if (!isLanguage(language)) notFound();
+  return { title: dictionary(language).nav[3] };
+}
+
 /** Render the contact channels configured in site.json. */
 export default async function Contact({ params }: { params: Promise<{ language: string }> }) {
   const { language } = await params;

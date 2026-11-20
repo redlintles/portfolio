@@ -1,6 +1,13 @@
 import { notFound } from "next/navigation";
 import { dictionary, isLanguage } from "@/lib/content";
 
+/** Tab title "<page> · João Paulo", using the page's navigation label. */
+export async function generateMetadata({ params }: { params: Promise<{ language: string }> }) {
+  const { language } = await params;
+  if (!isLanguage(language)) notFound();
+  return { title: dictionary(language).nav[1] };
+}
+
 /** Render the localized biography. */
 export default async function About({ params }: { params: Promise<{ language: string }> }) {
   const { language } = await params;

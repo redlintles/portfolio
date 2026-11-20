@@ -62,13 +62,23 @@ export function dictionary(language: Language): Dictionary {
   return { "pt-BR": pt, en, es }[language];
 }
 
-/** Page title template and description for every page of one language. */
+/**
+ * Browser tab title and description shared by every page of one language. The home page uses
+ * the default ("João Paulo · Software Developer"); inner pages set their own title, which the
+ * template completes as "Projects · João Paulo".
+ */
 export function siteMetadata(language: Language) {
-  const copy = dictionary(language);
+  const { meta, heroBody } = dictionary(language);
   return {
-    title: { default: `${copy.name} · ${copy.portfolio}`, template: `%s · ${copy.name}` },
-    description: copy.heroBody,
+    title: { default: `${meta.name} · ${meta.role}`, template: `%s · ${meta.name}` },
+    description: heroBody,
   };
+}
+
+/** Translated project name used as the title of its detail page; undefined for unknown slugs. */
+export function projectTitle(language: Language, slug: string): string | undefined {
+  const project = projects().find((item) => item.slug === slug);
+  return project && translate(dictionary(language), project.project_name);
 }
 
 /** Resolve a locale key; plain content is intentionally disallowed by validation. */

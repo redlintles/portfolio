@@ -1,5 +1,13 @@
 # Histórico de alterações
 
+## Título das páginas
+
+- O título da guia do navegador deixou de repetir o descritor do cabeçalho ("João Paulo de Amorim Silva · PORTFÓLIO / DESENVOLVIMENTO") em todas as páginas.
+- Home: "João Paulo · Desenvolvedor de Software" (inglês: "Software Developer"; espanhol: "Desarrollador de Software").
+- Páginas internas têm título próprio, completado pelo template: "Sobre · João Paulo", "Projetos · João Paulo", "Contato · João Paulo" e, nos detalhes, o nome traduzido do projeto ("TextForge · João Paulo"). Vale também para os endereços sem prefixo de idioma.
+- Nova chave de idioma `meta` (`name` e `role`), usada apenas no título. Novo auxiliar `projectTitle` em `lib/content.ts`.
+- O layout raiz usa um título simples, sem template, para não repetir o nome na Home; ele cobre a página 404.
+
 ## Cursos
 
 - Nova pasta `courses/`, com um JSON por curso (nome, link, plataforma, instrutor, duração em horas, idioma, status e ilustração), lida no build como `certifications/`. Dez cursos da Udemy cadastrados.

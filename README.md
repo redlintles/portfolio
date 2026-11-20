@@ -183,6 +183,7 @@ O build falha com uma mensagem indicando o campo quando o JSON tem link sem HTTP
 ## Textos e configurações
 
 - `locale/pt-BR.json`, `locale/en.json`, `locale/es.json`: todos os textos traduzidos, biografia e qualificações.
+- `meta` (nos arquivos de idioma): nome curto e cargo do título da guia. A Home exibe "nome · cargo"; as demais páginas, "página · nome".
 - `locale/site.json`: contatos, notas das tecnologias e referência da fotografia.
 - `projects/*.json`: projetos, tecnologias, mídias e links.
 - `certifications/*.json`: certificações e seus resultados.

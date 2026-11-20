@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { FiArrowUpRight } from "react-icons/fi";
-import { dictionary, isLanguage, projects, translate } from "@/lib/content";
+import { dictionary, isLanguage, projectTitle, projects, translate } from "@/lib/content";
 import { ProjectGallery } from "@/components/gallery";
 import { ExternalLink } from "@/components/external-link";
 import { ProjectStory } from "@/components/project-story";
@@ -11,6 +11,19 @@ export function generateStaticParams() {
   return projects().map(({ slug }) => ({ slug }));
 }
 export const dynamicParams = false;
+
+/** Tab title "<project name> · João Paulo" in the page language. */
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ language: string; slug: string }>;
+}) {
+  const { language, slug } = await params;
+  if (!isLanguage(language)) notFound();
+  const title = projectTitle(language, slug);
+  if (!title) notFound();
+  return { title };
+}
 
 /** Render publication links, the media gallery, documented outcomes and the optional story. */
 export default async function ProjectPage({

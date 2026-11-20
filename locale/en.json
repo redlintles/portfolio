@@ -2,6 +2,10 @@
   "name": "João Paulo de Amorim Silva",
   "brand": "JP.",
   "portfolio": "PORTFOLIO / DEVELOPMENT",
+  "meta": {
+    "name": "João Paulo",
+    "role": "Software Developer"
+  },
   "nav": [
     "Home",
     "About",
