@@ -1,0 +1,15 @@
+{
+  "slug": "gns3-gui-3865",
+  "title": "Zoom towards the mouse cursor with Ctrl+wheel",
+  "number": 3865,
+  "url": "https://github.com/GNS3/gns3-gui/pull/3865",
+  "status": "merged",
+  "date": "2026-11-21",
+  "description": "contributions.items.gns3-gui-3865",
+  "repository": {
+    "name": "GNS3/gns3-gui",
+    "url": "https://github.com/GNS3/gns3-gui"
+  },
+  "icon": "/images/contributions/gns3.png",
+  "fork_url": "https://github.com/redlintles/gns3-gui"
+}

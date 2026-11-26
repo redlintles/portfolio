@@ -1,0 +1,15 @@
+{
+  "slug": "gns3-gui-3859",
+  "title": "Draft: Improve canvas navigation and editing, with nested topology containers",
+  "number": 3859,
+  "url": "https://github.com/GNS3/gns3-gui/pull/3859",
+  "status": "draft",
+  "date": "2026-10-19",
+  "description": "contributions.items.gns3-gui-3859",
+  "repository": {
+    "name": "GNS3/gns3-gui",
+    "url": "https://github.com/GNS3/gns3-gui"
+  },
+  "icon": "/images/contributions/gns3.png",
+  "fork_url": "https://github.com/redlintles/gns3-gui"
+}

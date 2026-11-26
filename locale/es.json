@@ -104,7 +104,10 @@
       "merged": "Incorporado",
       "closed": "Cerrado"
     },
-    "items": {}
+    "items": {
+      "gns3-gui-3865": "El zoom con Ctrl+rueda del ratón ahora sigue al cursor: el punto bajo el ratón permanece en su lugar mientras la vista se acerca o se aleja. Incluye pasos de zoom proporcionales para touchpads y ruedas de alta resolución, además de una corrección que evitaba que el servidor deshiciera la navegación tras cada zoom.",
+      "gns3-gui-3859": "Propuesta experimental para facilitar la organización de topologías grandes: contenedores con nombre y anidables, herramienta de mano para desplazarse por el lienzo, formas dibujadas arrastrando, opciones de fuente para notas y redimensionamiento de imágenes importadas. Abierto como borrador para recibir comentarios de los mantenedores."
+    }
   },
   "contactTitle": "¿Construimos algo?",
   "contactBody": "Para hablar de software, compartir una idea o conocer mejor mi trabajo.",

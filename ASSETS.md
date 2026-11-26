@@ -9,4 +9,6 @@
 
 - `public/images/projects/*.svg`: seis composições vetoriais originais criadas para este portfólio, representando pipelines, integração entre ambientes, APIs, terminal e containers. Sem fotografias ou marcas de terceiros; podem ser usadas e modificadas neste projeto. São ilustrações conceituais, identificadas na interface, e não capturas dos programas.
 
+- `public/images/contributions/gns3.png`: ícone do aplicativo GNS3 (`resources/images/gns3_icon_128x128.png` do repositório https://github.com/GNS3/gns3-gui, licença GPL-3.0). Usado apenas para identificar o projeto que recebeu as contribuições; a marca pertence aos seus titulares.
+
 - `public/assets/textforge/`: capturas de terminal e vídeos gravados com VHS (Charm) a partir dos programas reais do TextForge (txf, txfg e bindings), e capturas da documentação gerada pelo rustdoc. `crates-io.webp` é uma captura da página pública do pacote no crates.io, mostrando o próprio projeto.
