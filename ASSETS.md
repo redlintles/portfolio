@@ -5,6 +5,8 @@
 - Os elementos gráficos abstratos dos cartões são CSS e ícones; não representam capturas reais dos projetos.
 - Capturas adicionadas posteriormente devem ser próprias ou ter autorização compatível.
 
+- `app/icon.svg`, `app/favicon.ico`, `app/apple-icon.png`: ícone original criado para este portfólio (pasta com o símbolo `</>`, nas cores do site), em versões SVG, ICO (16, 32 e 48 px) e PNG (180 px). Sem marcas de terceiros; pode ser usado e modificado neste projeto.
+
 - `public/images/courses/*.svg`: dez composições vetoriais originais criadas para este portfólio, uma por curso, representando terminal Linux, topologia de rede, rotas REST e camadas MVC, containers e cluster Kubernetes, grid responsivo, aninhamento SCSS, árvore de componentes React, tipos TypeScript, event loop JavaScript e classes utilitárias. Sem fotografias, logotipos ou marcas de terceiros; podem ser usadas e modificadas neste projeto.
 
 - `public/images/projects/*.svg`: seis composições vetoriais originais criadas para este portfólio, representando pipelines, integração entre ambientes, APIs, terminal e containers. Sem fotografias ou marcas de terceiros; podem ser usadas e modificadas neste projeto. São ilustrações conceituais, identificadas na interface, e não capturas dos programas.
