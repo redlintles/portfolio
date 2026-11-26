@@ -82,6 +82,30 @@
     },
     "open": "Ver curso"
   },
+  "contributionsLabel": "05 / OPEN SOURCE",
+  "contributionsTitle": "Contribuições em outros projetos.",
+  "contributionsBody": "Pull requests enviados para projetos open-source de terceiros.",
+  "contributions": {
+    "count": {
+      "one": "{count} pull request",
+      "other": "{count} pull requests"
+    },
+    "mergedCount": {
+      "one": "{count} incorporado",
+      "other": "{count} incorporados"
+    },
+    "pr": "Pull request",
+    "repository": "Repositório",
+    "fork": "Fork",
+    "openPr": "Ver PR",
+    "status": {
+      "open": "Aberto",
+      "draft": "Rascunho",
+      "merged": "Incorporado",
+      "closed": "Fechado"
+    },
+    "items": {}
+  },
   "contactTitle": "Vamos construir algo?",
   "contactBody": "Para conversar sobre software, compartilhar uma ideia ou conhecer melhor meu trabalho.",
   "contactAction": "Entre em contato",

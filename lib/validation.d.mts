@@ -15,3 +15,9 @@ export function validateCertificationTranslations(
 ): void;
 export function validateCourse(course: unknown): void;
 export function validateCourseAssets(course: unknown, publicDirectory: string): void;
+export function validateContribution(contribution: unknown): void;
+export function validateContributionTranslations(
+  contribution: unknown,
+  locales: Record<string, unknown>,
+): void;
+export function validateContributionAssets(contribution: unknown, publicDirectory: string): void;

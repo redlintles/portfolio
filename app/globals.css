@@ -371,6 +371,68 @@
   .course__link {
     @apply self-start;
   }
+  /* Open-source contributions: compact rows, lighter than project cards. */
+  .contributions__heading {
+    @apply flex flex-wrap items-end justify-between gap-4;
+  }
+  .contributions__summary {
+    @apply text-xs text-white/60;
+  }
+  .contributions__list {
+    @apply mt-8 border-t border-line/30;
+  }
+  .contribution {
+    @apply grid gap-4 border-b border-line/30 py-6 md:grid-cols-[14rem_1fr] md:gap-10;
+  }
+  .contribution__aside {
+    @apply flex flex-wrap items-center gap-x-4 gap-y-2 md:flex-col md:items-start;
+  }
+  .contribution__project {
+    @apply flex items-center gap-3;
+  }
+  /* Project icons keep their colors, like the course illustrations. */
+  .contribution__icon {
+    @apply h-9 w-9 shrink-0 border border-line/30 bg-panel object-contain p-1;
+  }
+  .contribution__icon--initial {
+    @apply flex items-center justify-center p-0 text-sm font-medium text-white/80;
+  }
+  .contribution__repository {
+    @apply text-sm font-medium;
+  }
+  .contribution__meta {
+    @apply text-xs text-white/60;
+  }
+  .contribution__status {
+    @apply border border-line/60 px-3 py-1 text-[10px] uppercase tracking-[0.15em] text-white/80;
+  }
+  .contribution__status--merged {
+    @apply border-white bg-white text-ink;
+  }
+  .contribution__status--draft {
+    @apply border-dashed;
+  }
+  .contribution__status--closed {
+    @apply border-line/30 text-white/50;
+  }
+  .contribution__main {
+    @apply flex flex-col gap-3;
+  }
+  .contribution__title {
+    @apply text-lg font-medium leading-snug tracking-tight;
+  }
+  .contribution__title a {
+    @apply underline-offset-4 hover:underline focus-visible:underline;
+  }
+  .contribution__description {
+    @apply max-w-3xl text-sm leading-relaxed text-white/60;
+  }
+  .contribution__links {
+    @apply mt-1 flex flex-wrap gap-x-6 gap-y-2;
+  }
+  .contribution__link {
+    @apply inline-flex items-center gap-2 text-xs text-white/80 underline-offset-4 hover:underline focus-visible:underline;
+  }
   .footer {
     @apply border-t border-line/40;
   }

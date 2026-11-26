@@ -6,6 +6,9 @@ import es from "@/locale/es.json";
 import {
   validateCertification,
   validateCertificationTranslations,
+  validateContribution,
+  validateContributionAssets,
+  validateContributionTranslations,
   validateCourse,
   validateCourseAssets,
   validateProject,
@@ -190,4 +193,54 @@ export function courses(): Course[] {
       return course as Course;
     })
     .sort((a, b) => b.duration_hours - a.duration_hours || a.name.localeCompare(b.name));
+}
+
+/** Repository that received a contribution. */
+export type ContributionRepository = {
+  /** Display name, usually `owner/repo`. */
+  name: string;
+  url: string;
+};
+
+/** Pull request sent to a third-party open-source project. */
+export type Contribution = {
+  slug: string;
+  /** PR title exactly as written in the repository, shown as is in every language. */
+  title: string;
+  number: number;
+  /** HTTPS page of the pull request, inside `repository.url` and ending with `number`. */
+  url: string;
+  status: "open" | "draft" | "merged" | "closed";
+  /** Date the pull request was opened, as YYYY-MM-DD. */
+  date: string;
+  /** Locale key under `contributions.items.` describing what the PR adds. */
+  description: string;
+  repository: ContributionRepository;
+  /**
+   * Root-relative image inside `public/` identifying the project, such as
+   * `/images/contributions/gns3.png`; missing shows the repository initial instead.
+   */
+  icon?: string;
+  /** Fork the PR was sent from; empty or missing hides the link. */
+  fork_url?: string;
+};
+
+/**
+ * Read and validate each contribution at build time; a missing directory means none.
+ * Newest pull requests come first, and equal dates fall back to the higher number.
+ */
+export function contributions(): Contribution[] {
+  const directory = path.join(process.cwd(), "contributions");
+  if (!fs.existsSync(directory)) return [];
+  return fs
+    .readdirSync(directory)
+    .filter((file) => file.endsWith(".json"))
+    .map((file) => {
+      const contribution: unknown = JSON.parse(fs.readFileSync(path.join(directory, file), "utf8"));
+      validateContribution(contribution);
+      validateContributionTranslations(contribution, { "pt-BR": pt, en, es });
+      validateContributionAssets(contribution, path.join(process.cwd(), "public"));
+      return contribution as Contribution;
+    })
+    .sort((a, b) => b.date.localeCompare(a.date) || b.number - a.number);
 }
