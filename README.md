@@ -180,6 +180,41 @@ Os cursos aparecem do mais longo para o mais curto (empate em ordem alfabética)
 
 O build falha com uma mensagem indicando o campo quando o JSON tem link sem HTTPS, duração inválida, idioma ou status desconhecido, ou imagem inexistente. A validação fica em `lib/validation.mjs` (`validateCourse`, `validateCourseAssets`), usada pelo build, por `scripts/validate.mjs` e pelos testes em `tests/courses.test.mjs`.
 
+## Contribuições open-source
+
+Cada arquivo `contributions/*.json` define um pull request enviado a um projeto de terceiros, exibido na seção "05 / Open source" da Home, depois da formação. Sem arquivos (ou sem a pasta), a seção não aparece.
+
+```json
+{
+  "slug": "gns3-gui-3865",
+  "title": "Zoom towards the mouse cursor with Ctrl+wheel",
+  "number": 3865,
+  "url": "https://github.com/GNS3/gns3-gui/pull/3865",
+  "status": "merged",
+  "date": "2026-11-21",
+  "description": "contributions.items.gns3-gui-3865",
+  "repository": {
+    "name": "GNS3/gns3-gui",
+    "url": "https://github.com/GNS3/gns3-gui"
+  },
+  "icon": "/images/contributions/gns3.png",
+  "fork_url": "https://github.com/redlintles/gns3-gui"
+}
+```
+
+- `title`: título do PR como está no repositório; aparece igual nos três idiomas.
+- `number` e `url`: número e página HTTPS do PR. O link precisa estar dentro de `repository.url` e terminar com o número (vale para GitHub `/pull/12` e GitLab `/-/merge_requests/12`).
+- `status`: `open`, `draft`, `merged` ou `closed`. `merged` aparece em destaque (selo branco) e `draft` com borda tracejada.
+- `date`: data de abertura do PR (`AAAA-MM-DD`). Os PRs aparecem do mais recente para o mais antigo.
+- `description`: chave `contributions.items.<slug>` com o que o PR adiciona ao projeto, traduzida nos três arquivos de idioma.
+- `repository`: nome exibido (normalmente `dono/repositório`) e link HTTPS do projeto.
+- `icon`: opcional. Caminho de uma imagem dentro de `public/`, começando com `/`, exibida ao lado do nome do repositório. Os ícones ficam em `public/images/contributions/` e mantêm as cores. Sem `icon`, aparece a inicial do repositório num quadrado.
+- `fork_url`: opcional. Vazio ou ausente, o link "Fork" não aparece.
+
+Cada linha mostra ícone e repositório, número, data e status à esquerda; título (link para o PR), descrição e os links "Ver PR", "Repositório" e "Fork" à direita. O título da seção soma os PRs e quantos foram incorporados.
+
+O build falha com uma mensagem indicando o campo quando o JSON tem link sem HTTPS, PR fora do repositório ou com número diferente, ícone inexistente, data inexistente, status desconhecido ou descrição sem tradução. A validação fica em `lib/validation.mjs` (`validateContribution`, `validateContributionTranslations`, `validateContributionAssets`), usada pelo build, por `scripts/validate.mjs` e pelos testes em `tests/contributions.test.mjs`.
+
 ## Textos e configurações
 
 - `locale/pt-BR.json`, `locale/en.json`, `locale/es.json`: todos os textos traduzidos, biografia e qualificações.
@@ -188,6 +223,7 @@ O build falha com uma mensagem indicando o campo quando o JSON tem link sem HTTP
 - `projects/*.json`: projetos, tecnologias, mídias e links.
 - `certifications/*.json`: certificações e seus resultados.
 - `courses/*.json`: cursos, com link, instrutor, duração, idioma e ilustração.
+- `contributions/*.json`: pull requests em projetos open-source de terceiros.
 - `public/assets/`: imagens dos projetos, referenciadas pelo nome em `image_links`.
 - `app/globals.css`: estilos BEM com `@apply`, responsividade, foco visível e redução de movimento.
 

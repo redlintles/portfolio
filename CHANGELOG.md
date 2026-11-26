@@ -1,5 +1,13 @@
 # Histórico de alterações
 
+## Contribuições open-source
+
+- Nova pasta `contributions/`, com um JSON por pull request (título, número, link, status, data, descrição traduzida, repositório e fork opcional), lida no build como `courses/`. Dois PRs cadastrados no GNS3/gns3-gui: #3865 (incorporado) e #3859 (rascunho). Ícone do GNS3 em `public/images/contributions/gns3.png`, tirado do próprio repositório (créditos em `ASSETS.md`).
+- Novo componente `Contributions` (`components/contributions.tsx`), exibido como seção "05 / Open source" da Home, depois da formação. Linhas compactas em vez de cartões: repositório, número, data e status de um lado; título, descrição e links (PR, repositório, fork) do outro. Campo opcional `icon` com o ícone do projeto, ao lado do nome do repositório; sem ele, aparece a inicial do repositório. O título mostra a quantidade de PRs e quantos foram incorporados, com singular e plural por idioma.
+- Validação em `lib/validation.mjs` (`validateContribution`, `validateContributionTranslations`): links HTTPS, PR dentro do repositório e terminando com o próprio número, status e data válidos e descrição traduzida. Usada pelo build, por `scripts/validate.mjs` e pelos testes em `tests/contributions.test.mjs`.
+- Estilos BEM `contributions__*` e `contribution__*` em `app/globals.css`; as variantes de status ficam escritas por extenso no componente para o Tailwind não removê-las.
+- Novas chaves de idioma `contributionsLabel`, `contributionsTitle`, `contributionsBody` e `contributions`.
+
 ## Título das páginas
 
 - O título da guia do navegador deixou de repetir o descritor do cabeçalho ("João Paulo de Amorim Silva · PORTFÓLIO / DESENVOLVIMENTO") em todas as páginas.
