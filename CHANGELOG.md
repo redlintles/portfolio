@@ -1,5 +1,11 @@
 # Histórico de alterações
 
+## Ícone e título da guia
+
+- Novo ícone da guia: uma pasta de portfólio com o símbolo `</>`, em branco sobre o fundo escuro do site. Arquivos `app/icon.svg` (navegadores atuais), `app/favicon.ico` (16, 32 e 48 px) e `app/apple-icon.png` (180 px, tela inicial do iOS), incluídos automaticamente pelo Next.js. Créditos em `ASSETS.md`.
+- O título da guia passa a ser "Portfólio - João Paulo" na Home (inglês: "Portfolio - João Paulo"; espanhol: "Portafolio - João Paulo"). As páginas internas usam "página · Portfólio - João Paulo", como "Projetos · Portfólio - João Paulo".
+- A chave de idioma `meta` passa a ter apenas `title`, substituindo `name` e `role`.
+
 ## Contribuições open-source
 
 - Nova pasta `contributions/`, com um JSON por pull request (título, número, link, status, data, descrição traduzida, repositório e fork opcional), lida no build como `courses/`. Dois PRs cadastrados no GNS3/gns3-gui: #3865 (incorporado) e #3859 (rascunho). Ícone do GNS3 em `public/images/contributions/gns3.png`, tirado do próprio repositório (créditos em `ASSETS.md`).

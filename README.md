@@ -218,7 +218,8 @@ O build falha com uma mensagem indicando o campo quando o JSON tem link sem HTTP
 ## Textos e configurações
 
 - `locale/pt-BR.json`, `locale/en.json`, `locale/es.json`: todos os textos traduzidos, biografia e qualificações.
-- `meta` (nos arquivos de idioma): nome curto e cargo do título da guia. A Home exibe "nome · cargo"; as demais páginas, "página · nome".
+- `meta.title` (nos arquivos de idioma): título da guia do navegador. A Home exibe "Portfólio - João Paulo" (inglês: "Portfolio - João Paulo"; espanhol: "Portafolio - João Paulo"); as demais páginas, "página · Portfólio - João Paulo".
+- `app/icon.svg`, `app/favicon.ico` e `app/apple-icon.png`: ícone da guia (pasta de portfólio com `</>`), incluído automaticamente pelo Next.js em todas as páginas. O `.ico` cobre navegadores sem suporte a SVG e o PNG de 180 px serve à tela inicial do iOS. Ao alterar o SVG, gere os outros dois a partir dele.
 - `locale/site.json`: contatos, notas das tecnologias e referência da fotografia.
 - `projects/*.json`: projetos, tecnologias, mídias e links.
 - `certifications/*.json`: certificações e seus resultados.
