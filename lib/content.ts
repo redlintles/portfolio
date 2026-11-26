@@ -67,13 +67,13 @@ export function dictionary(language: Language): Dictionary {
 
 /**
  * Browser tab title and description shared by every page of one language. The home page uses
- * the default ("João Paulo · Software Developer"); inner pages set their own title, which the
- * template completes as "Projects · João Paulo".
+ * the default ("Portfolio - João Paulo"); inner pages set their own title, which the template
+ * completes as "Projects · Portfolio - João Paulo".
  */
 export function siteMetadata(language: Language) {
   const { meta, heroBody } = dictionary(language);
   return {
-    title: { default: `${meta.name} · ${meta.role}`, template: `%s · ${meta.name}` },
+    title: { default: meta.title, template: `%s · ${meta.title}` },
     description: heroBody,
   };
 }
