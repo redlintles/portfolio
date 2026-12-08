@@ -105,7 +105,9 @@
     },
     "items": {
       "gns3-gui-3865": "El zoom con Ctrl+rueda del ratón ahora sigue al cursor: el punto bajo el ratón permanece en su lugar mientras la vista se acerca o se aleja. Incluye pasos de zoom proporcionales para touchpads y ruedas de alta resolución, además de una corrección que evitaba que el servidor deshiciera la navegación tras cada zoom.",
-      "gns3-gui-3859": "Propuesta experimental para facilitar la organización de topologías grandes: contenedores con nombre y anidables, herramienta de mano para desplazarse por el lienzo, formas dibujadas arrastrando, opciones de fuente para notas y redimensionamiento de imágenes importadas. Abierto como borrador para recibir comentarios de los mantenedores."
+      "gns3-gui-3859": "Propuesta experimental para facilitar la organización de topologías grandes: contenedores con nombre y anidables, herramienta de mano para desplazarse por el lienzo, formas dibujadas arrastrando, opciones de fuente para notas y redimensionamiento de imágenes importadas. Abierto como borrador para recibir comentarios de los mantenedores.",
+      "gns3-gui-3868": "Nuevo modo de navegación con la mano, ahora el predeterminado: arrastrar el lienzo vacío con el botón izquierdo desplaza la vista, como en los editores gráficos. La selección por rectángulo pasó al botón derecho, que al soltarlo abre el menú de la selección, y dos botones en la barra de herramientas alternan entre los modos Mano y Selección.",
+      "gns3-gui-3874": "Las imágenes importadas al lienzo pueden redimensionarse desde sus bordes y esquinas, manteniendo la proporción si se desea. Al insertar una imagen, un diálogo pide su ancho y alto. El nuevo tamaño se guarda en el propio SVG y sobrevive al guardado del proyecto en el servidor; las imágenes que nunca se redimensionan quedan como antes."
     }
   },
   "contactTitle": "¿Construimos algo?",

@@ -1,0 +1,15 @@
+{
+  "slug": "gns3-gui-3868",
+  "title": "feat: add a hand navigation mode for panning the canvas with the left button",
+  "number": 3868,
+  "url": "https://github.com/GNS3/gns3-gui/pull/3868",
+  "status": "merged",
+  "date": "2026-11-26",
+  "description": "contributions.items.gns3-gui-3868",
+  "repository": {
+    "name": "GNS3/gns3-gui",
+    "url": "https://github.com/GNS3/gns3-gui"
+  },
+  "icon": "/images/contributions/gns3.png",
+  "fork_url": "https://github.com/redlintles/gns3-gui"
+}

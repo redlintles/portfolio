@@ -105,7 +105,9 @@
     },
     "items": {
       "gns3-gui-3865": "Ctrl+wheel zoom now follows the cursor: the point under the mouse stays in place while the view zooms in or out. Adds proportional zoom steps for touchpads and high-resolution wheels, plus a fix that stopped the server from resetting navigation after every zoom.",
-      "gns3-gui-3859": "Experimental proposal to make large topologies easier to organize: named, nestable containers, a hand tool for panning the canvas, shapes drawn by dragging, font options for notes and resizing of imported images. Opened as a draft to gather feedback from the maintainers."
+      "gns3-gui-3859": "Experimental proposal to make large topologies easier to organize: named, nestable containers, a hand tool for panning the canvas, shapes drawn by dragging, font options for notes and resizing of imported images. Opened as a draft to gather feedback from the maintainers.",
+      "gns3-gui-3868": "New hand navigation mode, now the default: dragging empty canvas with the left button pans the view, as in graphics editors. Rectangle selection moved to the right button, which opens the selection menu on release, and two toolbar buttons switch between the Hand and Selection modes.",
+      "gns3-gui-3874": "Images imported to the canvas can be resized from their edges and corners, keeping the aspect ratio when chosen. Inserting an image opens a dialog for its width and height. The new size is stored in the SVG itself and survives the server saving the project; images that are never resized stay as before."
     }
   },
   "contactTitle": "Let’s build something.",

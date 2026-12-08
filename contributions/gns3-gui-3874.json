@@ -1,0 +1,15 @@
+{
+  "slug": "gns3-gui-3874",
+  "title": "feat: resize imported images from their edges and corners",
+  "number": 3874,
+  "url": "https://github.com/GNS3/gns3-gui/pull/3874",
+  "status": "merged",
+  "date": "2026-12-03",
+  "description": "contributions.items.gns3-gui-3874",
+  "repository": {
+    "name": "GNS3/gns3-gui",
+    "url": "https://github.com/GNS3/gns3-gui"
+  },
+  "icon": "/images/contributions/gns3.png",
+  "fork_url": "https://github.com/redlintles/gns3-gui"
+}
