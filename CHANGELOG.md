@@ -1,5 +1,11 @@
 # Histórico de alterações
 
+## Graduação na Fatec Cotia
+
+- O primeiro item da formação passa a mostrar o nome oficial do curso, "Tecnólogo em Desenvolvimento de Software Multiplataforma", com "Superior Tecnólogo · Fatec Cotia · 2024 – 2026 · Concluído" (traduzido em inglês e espanhol).
+- Itens de `education` aceitam o campo opcional `topics`, uma lista de tecnologias e disciplinas exibida como etiquetas abaixo do item (estilos `education__topics` e `education__topic` em `app/globals.css`). A graduação lista 21 itens da grade, como Java, C, React, Android com Kotlin, SQL, testes, métodos ágeis, CI/CD, nuvem, CentOS e IIS.
+- Nova chave de idioma `educationTopics`, usada como rótulo acessível da lista.
+
 ## Ícone e título da guia
 
 - Novo ícone da guia: uma pasta de portfólio com o símbolo `</>`, em branco sobre o fundo escuro do site. Arquivos `app/icon.svg` (navegadores atuais), `app/favicon.ico` (16, 32 e 48 px) e `app/apple-icon.png` (180 px, tela inicial do iOS), incluídos automaticamente pelo Next.js. Créditos em `ASSETS.md`.
