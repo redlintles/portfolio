@@ -35,8 +35,31 @@
   "educationTitle": "Aprender es parte del proceso.",
   "education": [
     {
-      "title": "Desarrollo de Software Multiplataforma",
-      "detail": "Graduación completada · Fatec Cotia"
+      "title": "Tecnólogo en Desarrollo de Software Multiplataforma",
+      "detail": "Superior Tecnólogo · Fatec Cotia · 2024 – 2026 · Completado",
+      "topics": [
+        "Java",
+        "C",
+        "JavaScript",
+        "React",
+        "Tailwind CSS",
+        "Bootstrap",
+        "Android con Kotlin",
+        "SQL y bases de datos relacionales",
+        "Bases de datos no relacionales",
+        "Figma y UX",
+        "Pruebas unitarias y calidad",
+        "Métodos ágiles",
+        "Integración y entrega continuas",
+        "Computación en la nube",
+        "CentOS e IIS",
+        "Seguridad en el desarrollo",
+        "Aprendizaje automático",
+        "Procesamiento de lenguaje natural",
+        "Internet de las Cosas",
+        "Estructuras de datos",
+        "Álgebra lineal y estadística"
+      ]
     },
     {
       "title": "Más de 15 cursos de tecnología",

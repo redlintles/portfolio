@@ -35,8 +35,31 @@
   "educationTitle": "Learning is part of the process.",
   "education": [
     {
-      "title": "Multiplatform Software Development",
-      "detail": "Completed degree · Fatec Cotia"
+      "title": "Associate Degree in Multiplatform Software Development",
+      "detail": "Higher Technology Degree · Fatec Cotia · 2024 – 2026 · Completed",
+      "topics": [
+        "Java",
+        "C",
+        "JavaScript",
+        "React",
+        "Tailwind CSS",
+        "Bootstrap",
+        "Android with Kotlin",
+        "SQL and relational databases",
+        "Non-relational databases",
+        "Figma and UX",
+        "Unit testing and quality",
+        "Agile methods",
+        "Continuous integration and delivery",
+        "Cloud computing",
+        "CentOS and IIS",
+        "Secure development",
+        "Machine learning",
+        "Natural language processing",
+        "Internet of Things",
+        "Data structures",
+        "Linear algebra and statistics"
+      ]
     },
     {
       "title": "More than 15 technology courses",
