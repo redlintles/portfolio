@@ -256,6 +256,12 @@
   .education__item p {
     @apply mt-2 text-sm leading-relaxed text-white/60;
   }
+  .education__topics {
+    @apply mt-4 flex flex-wrap gap-2;
+  }
+  .education__topic {
+    @apply border border-line/40 px-2.5 py-1 text-[11px] text-white/70;
+  }
   .education__item > svg {
     @apply absolute right-1 top-7;
   }

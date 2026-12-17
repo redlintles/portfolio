@@ -99,6 +99,15 @@ export default async function Home({ params }: { params: Promise<{ language: str
             <article className="education__item" key={item.title}>
               <h3>{item.title}</h3>
               <p>{item.detail}</p>
+              {item.topics && item.topics.length > 0 && (
+                <ul className="education__topics" aria-label={copy.educationTopics}>
+                  {item.topics.map((topic) => (
+                    <li className="education__topic" key={topic}>
+                      {topic}
+                    </li>
+                  ))}
+                </ul>
+              )}
               <FiArrowUpRight aria-hidden="true" />
             </article>
           ))}
